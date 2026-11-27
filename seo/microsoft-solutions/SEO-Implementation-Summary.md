@@ -24,7 +24,7 @@ Five dedicated Microsoft solution-area landing pages (plus a hub), built **separ
 ### Meta & URLs
 
 - Unique meta title and meta description per page (`PageSEO` + `seoMeta.js`)
-- Canonical URLs via `https://www.itcs.com.pk` + path
+- Canonical URLs via `https://itcs.com.pk` + path
 - Clean, keyword-aligned URL slugs under `/microsoft/`
 - Entries added to dynamic sitemap (`STATIC_SITEMAP_PATHS`)
 

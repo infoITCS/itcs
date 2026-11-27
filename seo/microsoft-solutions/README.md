@@ -37,12 +37,12 @@ There is also a main **Microsoft Solutions** hub page that links to all five pag
 
 | Solution Area | Full Page Link |
 |---------------|----------------|
-| Microsoft Solutions Hub (main page) | https://www.itcs.com.pk/microsoft |
-| AI Workforce | https://www.itcs.com.pk/microsoft/ai-workforce |
-| AI Business Process | https://www.itcs.com.pk/microsoft/ai-business-process |
-| Security | https://www.itcs.com.pk/microsoft/security |
-| Cloud & AI Platforms | https://www.itcs.com.pk/microsoft/cloud-ai-platforms |
-| Surface | https://www.itcs.com.pk/microsoft/surface |
+| Microsoft Solutions Hub (main page) | https://itcs.com.pk/microsoft |
+| AI Workforce | https://itcs.com.pk/microsoft/ai-workforce |
+| AI Business Process | https://itcs.com.pk/microsoft/ai-business-process |
+| Security | https://itcs.com.pk/microsoft/security |
+| Cloud & AI Platforms | https://itcs.com.pk/microsoft/cloud-ai-platforms |
+| Surface | https://itcs.com.pk/microsoft/surface |
 
 ---
 
@@ -139,7 +139,7 @@ Below is the full SEO information requested in the email for each page:
 
 ### 6.1 AI Workforce
 
-**Page URL:** https://www.itcs.com.pk/microsoft/ai-workforce  
+**Page URL:** https://itcs.com.pk/microsoft/ai-workforce
 
 **Primary keyword:** Microsoft 365 Copilot Pakistan  
 
@@ -183,7 +183,7 @@ Below is the full SEO information requested in the email for each page:
 
 ### 6.2 AI Business Process
 
-**Page URL:** https://www.itcs.com.pk/microsoft/ai-business-process  
+**Page URL:** https://itcs.com.pk/microsoft/ai-business-process
 
 **Primary keyword:** Microsoft Power Platform automation Pakistan  
 
@@ -226,7 +226,7 @@ Below is the full SEO information requested in the email for each page:
 
 ### 6.3 Security
 
-**Page URL:** https://www.itcs.com.pk/microsoft/security  
+**Page URL:** https://itcs.com.pk/microsoft/security
 
 **Primary keyword:** Microsoft Security solutions Pakistan  
 
@@ -269,7 +269,7 @@ Below is the full SEO information requested in the email for each page:
 
 ### 6.4 Cloud & AI Platforms
 
-**Page URL:** https://www.itcs.com.pk/microsoft/cloud-ai-platforms  
+**Page URL:** https://itcs.com.pk/microsoft/cloud-ai-platforms
 
 **Primary keyword:** Microsoft Azure AI platforms Pakistan  
 
@@ -312,7 +312,7 @@ Below is the full SEO information requested in the email for each page:
 
 ### 6.5 Surface
 
-**Page URL:** https://www.itcs.com.pk/microsoft/surface  
+**Page URL:** https://itcs.com.pk/microsoft/surface
 
 **Primary keyword:** Microsoft Surface devices Pakistan  
 

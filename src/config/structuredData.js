@@ -6,7 +6,7 @@
  * Nothing is invented, so the markup stays a true description of the page.
  */
 
-export const SITE_URL = "https://www.itcs.com.pk";
+export const SITE_URL = "https://itcs.com.pk";
 export const SITE_NAME = "ITCS";
 
 /** Offices exactly as listed on /contact. */

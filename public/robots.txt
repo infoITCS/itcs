@@ -1,5 +1,5 @@
 # ============================================================================
-# ITCS — https://www.itcs.com.pk (Robots.txt)
+# ITCS — https://itcs.com.pk (Robots.txt)
 # ============================================================================
 
 User-agent: *
@@ -29,4 +29,4 @@ Disallow: /*&range=
 
 
 # Sitemaps
-Sitemap: https://www.itcs.com.pk/sitemap.xml
+Sitemap: https://itcs.com.pk/sitemap.xml

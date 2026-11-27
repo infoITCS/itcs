@@ -102,6 +102,10 @@ export default function Blog() {
       .find((author) => toUrlSlug(author) === activeAuthorSlug) ||
     activeAuthorSlug.replace(/-/g, " ");
 
+  const taggedPosts = activeTagSlug
+    ? posts.filter((post) => post.tag_list?.some((tag) => toUrlSlug(tag) === activeTagSlug))
+    : posts;
+
   const filteredPosts = posts.filter((post) => {
     if (activeTagSlug && !post.tag_list?.some((tag) => toUrlSlug(tag) === activeTagSlug)) return false;
     if (activeAuthorSlug && toUrlSlug(post.displayAuthor) !== activeAuthorSlug) return false;
@@ -144,14 +148,18 @@ export default function Blog() {
   };
 
   const seo = activeTagSlug
-    ? blogFilterSeo({ tag: activeTagSlug, tagLabel: displayTag, postCount: filteredPosts.length })
+    ? blogFilterSeo({ tag: activeTagSlug, tagLabel: displayTag, postCount: taggedPosts.length })
     : activeAuthorSlug
       ? blogFilterSeo({ authorSlug: activeAuthorSlug, authorLabel: displayAuthor, postCount: filteredPosts.length })
       : SEO_META.blog;
 
   // An indexable tag with no published posts is a Soft 404 in GSC. Wait for the
   // API response before deciding so the skeleton state never triggers noindex.
-  const noindex = seo.noindex || (!loading && Boolean(activeTagSlug || activeAuthorSlug) && filteredPosts.length === 0);
+  const noindex = seo.noindex || (
+    !loading &&
+    Boolean(activeTagSlug || activeAuthorSlug) &&
+    (activeTagSlug ? taggedPosts.length : filteredPosts.length) === 0
+  );
 
   const listSchema = activeTagSlug && filteredPosts.length > 0
     ? itemListSchema({

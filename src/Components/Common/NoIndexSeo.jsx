@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "../../config/seoMeta";
 
 /**
  * Strictly private/admin routes that must never appear in search engines.
@@ -52,7 +53,7 @@ const NoIndexSeo = ({ pathname }) => {
       <meta data-rh="true" name="robots" content="noindex, nofollow" />
       <meta data-rh="true" name="googlebot" content="noindex, nofollow" />
       <meta data-rh="true" name="description" content={description} />
-      <link data-rh="true" rel="canonical" href={`https://www.itcs.com.pk${pathname}`} />
+      <link data-rh="true" rel="canonical" href={`${SITE_URL}${pathname}`} />
     </Helmet>
   );
 };

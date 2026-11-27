@@ -5,7 +5,7 @@ export const getBlogPostUrl = (post) =>
 
 export const getCustomBlogPath = (slug) => `/${slug}`
 
-export const getTagUrl = (tag) => `/tag/${toUrlSlug(tag)}`
+export const getTagUrl = (tag) => `/tag/${toUrlSlug(tag)}/`
 
 export const getAuthorUrl = (author) => `/author/${toUrlSlug(author)}`
 

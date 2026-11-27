@@ -44,7 +44,13 @@ const PageSEO = ({
   const cleanPath = String(path || "")
     .split(/[?#]/)[0]
     .replace(/\/+$/, "");
-  const canonical = `${SITE_URL}${cleanPath.startsWith("/") ? cleanPath : cleanPath ? `/${cleanPath}` : "/"}`;
+  const isTagPage = cleanPath.startsWith("/tag/");
+  const canonical = isTagPage
+    ? `${SITE_URL}${cleanPath}/`
+    : `${SITE_URL}${cleanPath.startsWith("/") ? cleanPath : cleanPath ? `/${cleanPath}` : "/"}`;
+  const indexRobots = isTagPage
+    ? "index, follow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   // Fall back to the site logo rather than the 32px favicon so link previews
   // are not a blurry square.
   const ogImage = image || `${SITE_URL}/apple-touch-icon.png`;
@@ -68,7 +74,7 @@ const PageSEO = ({
         content={
           noindex
             ? "noindex, nofollow"
-            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            : indexRobots
         }
       />
       <meta
@@ -77,7 +83,7 @@ const PageSEO = ({
         content={
           noindex
             ? "noindex, nofollow"
-            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            : indexRobots
         }
       />
       <meta data-rh="true" property="og:type" content={type} />

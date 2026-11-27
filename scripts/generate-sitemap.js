@@ -7,8 +7,8 @@ import { toUrlSlug } from '../src/utils/slugify.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const BASE_URL = 'https://www.itcs.com.pk';
-const API_BASE = 'https://www.itcs.com.pk/api';
+const BASE_URL = 'https://itcs.com.pk';
+const API_BASE = 'https://itcs.com.pk/api';
 
 const STATIC_PATHS = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
@@ -100,7 +100,7 @@ async function generate() {
 
     console.log(`Extracted ${tagDates.size} unique tags from blogs.`);
     tagDates.forEach((lastmod, tagSlug) => {
-      const path = `/tag/${tagSlug}`;
+      const path = `/tag/${tagSlug}/`;
       entries.set(path, {
         loc: `${BASE_URL}${path}`,
         lastmod,

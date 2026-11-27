@@ -1,7 +1,7 @@
 import { formatSalary, hasSalary } from "../utils/jobFormat";
 
 /** Canonical site origin used for OG / canonical URLs */
-export const SITE_URL = "https://www.itcs.com.pk";
+export const SITE_URL = "https://itcs.com.pk";
 
 /**
  * Social-preview images must be absolute URLs — Facebook, X and LinkedIn all
@@ -288,7 +288,7 @@ export const blogFilterSeo = ({ tag, tagLabel, authorSlug, authorLabel, postCoun
     return {
       title: `${pretty} Articles, Guides & Insights | ITCS Blog`,
       description: `Explore practical tutorials, enterprise architecture guides, and technical insights on ${pretty} from certified engineers at ITCS Pakistan.${count}`,
-      path: `/tag/${tag}`,
+      path: `/tag/${tag}/`,
       // Tag pages are real keyword landing pages: keep them indexable. An
       // empty tag is flagged noindex by Blog.jsx once posts have loaded.
       noindex: false,

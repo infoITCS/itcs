@@ -1,6 +1,6 @@
 # ITCS SEO Meta Titles & Descriptions
 
-Reference for unique **meta titles** and **meta descriptions** on every public page of [www.itcs.com.pk](https://www.itcs.com.pk).
+Reference for unique **meta titles** and **meta descriptions** on every public page of [itcs.com.pk](https://itcs.com.pk).
 
 ---
 
@@ -137,7 +137,7 @@ For `noindex` pages:
 Canonical and social URLs use:
 
 ```text
-https://www.itcs.com.pk
+https://itcs.com.pk
 ```
 
 Defined as `SITE_URL` in `src/config/seoMeta.js`.

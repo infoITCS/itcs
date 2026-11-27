@@ -53,11 +53,11 @@ app.use((req, res, next) => {
   const isLocal = host.includes('localhost') || host.includes('127.0.0.1')
 
   if (!isLocal && process.env.NODE_ENV === 'production') {
-    const isWww = host === 'www.itcs.com.pk'
+    const isCanonicalHost = host === 'itcs.com.pk'
     const isHttps = proto === 'https'
 
-    if (!isWww || !isHttps) {
-      const canonicalUrl = `https://www.itcs.com.pk${req.originalUrl}`
+    if (!isCanonicalHost || !isHttps) {
+      const canonicalUrl = `https://itcs.com.pk${req.originalUrl}`
       return res.redirect(301, canonicalUrl)
     }
   }
@@ -189,7 +189,7 @@ app.get('/robots.txt', (req, res) => {
   }
   
   res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-  res.send(`User-agent: *\nAllow: /\nAllow: /assets/\nAllow: /uploads/\nAllow: /api/sitemap.xml\nDisallow: /api/\nDisallow: /admin\nDisallow: /admin/\nDisallow: /login\nDisallow: /signup\nDisallow: /forgot-password\nDisallow: /reset-password\nDisallow: /uploads/resumes/\nDisallow: /*?q=\nDisallow: /*?sort=\nDisallow: /*?range=\nDisallow: /*&sort=\nDisallow: /*&range=\n\nSitemap: https://www.itcs.com.pk/sitemap.xml\n`)
+  res.send(`User-agent: *\nAllow: /\nAllow: /assets/\nAllow: /uploads/\nAllow: /api/sitemap.xml\nDisallow: /api/\nDisallow: /admin\nDisallow: /admin/\nDisallow: /login\nDisallow: /signup\nDisallow: /forgot-password\nDisallow: /reset-password\nDisallow: /uploads/resumes/\nDisallow: /*?q=\nDisallow: /*?sort=\nDisallow: /*?range=\nDisallow: /*&sort=\nDisallow: /*&range=\n\nSitemap: https://itcs.com.pk/sitemap.xml\n`)
 })
 
 const distPath = path.join(__dirname, '../../dist')

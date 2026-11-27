@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import PageSEO from '../Common/PageSEO'
+import { SITE_URL } from '../../config/structuredData'
 import MicrosoftLayout from './MicrosoftLayout'
 import { MicrosoftLogo, SERVICE_LOGOS } from './BrandMarks'
 import { MS_SOLUTIONS } from './data'
@@ -18,14 +19,14 @@ const MicrosoftLandingPage = ({ slug }) => {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `https://www.itcs.com.pk${page.path}#webpage`,
-        url: `https://www.itcs.com.pk${page.path}`,
+        '@id': `${SITE_URL}${page.path}#webpage`,
+        url: `${SITE_URL}${page.path}`,
         name: page.metaTitle,
         description: page.metaDescription,
         isPartOf: {
           '@type': 'WebSite',
           name: 'ITCS',
-          url: 'https://www.itcs.com.pk',
+          url: SITE_URL,
         },
         about: {
           '@type': 'Service',
@@ -33,7 +34,7 @@ const MicrosoftLandingPage = ({ slug }) => {
           provider: {
             '@type': 'Organization',
             name: 'ITCS',
-            url: 'https://www.itcs.com.pk',
+            url: SITE_URL,
           },
           areaServed: 'Pakistan',
           brand: {
@@ -49,13 +50,13 @@ const MicrosoftLandingPage = ({ slug }) => {
             '@type': 'ListItem',
             position: 1,
             name: 'Microsoft Solutions',
-            item: 'https://www.itcs.com.pk/microsoft',
+            item: `${SITE_URL}/microsoft`,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: page.navLabel,
-            item: `https://www.itcs.com.pk${page.path}`,
+            item: `${SITE_URL}${page.path}`,
           },
         ],
       },

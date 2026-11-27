@@ -1,6 +1,6 @@
 # ============================================================================
 # ITCS — Production Apache / Plesk Configuration (.htaccess)
-# Strictly enforces HTTPS, www canonical host, 301 redirects, and SPA routing
+# Strictly enforces HTTPS, non-www canonical host, 301 redirects, and SPA routing
 # ============================================================================
 
 <IfModule mod_rewrite.c>
@@ -8,22 +8,24 @@
   RewriteBase /
 
   # --------------------------------------------------------------------------
-  # 1. Strictly redirect all HTTP and non-www to https://www.itcs.com.pk (301)
+  # 1. Strictly redirect all HTTP and www requests to https://itcs.com.pk (301)
   # --------------------------------------------------------------------------
-  # Case A: Non-HTTPS (regardless of www) -> 301 to https://www.itcs.com.pk
+  # Case A: Non-HTTPS (regardless of host) -> 301 to https://itcs.com.pk
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP:X-Forwarded-Proto} =http
-  RewriteRule ^(.*)$ https://www.itcs.com.pk/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://itcs.com.pk/$1 [R=301,L]
 
-  # Case B: HTTPS but non-www (e.g. https://itcs.com.pk) -> 301 to https://www.itcs.com.pk
-  RewriteCond %{HTTP_HOST} !^www\. [NC]
-  RewriteCond %{HTTP_HOST} !^localhost [NC]
-  RewriteCond %{HTTP_HOST} !^[0-9.]+$
-  RewriteRule ^(.*)$ https://www.itcs.com.pk/$1 [R=301,L]
+  # Case B: HTTPS www -> 301 to https://itcs.com.pk
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://itcs.com.pk/$1 [R=301,L]
 
   # --------------------------------------------------------------------------
+  # Tag archives use a trailing slash as their canonical URL.
+  RewriteRule ^tag/([^/]+)$ /tag/$1/ [R=301,L]
+
   # 2. Canonical URL Normalization (Strip trailing slashes for non-directories)
   # --------------------------------------------------------------------------
+  RewriteCond %{REQUEST_URI} !^/tag/[^/]+/$ [NC]
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} ^(.+)/+$
   RewriteRule ^ %1 [R=301,L]

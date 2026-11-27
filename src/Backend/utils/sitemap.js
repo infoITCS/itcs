@@ -43,9 +43,8 @@ const xmlEscape = (value) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&apos;')
 
-// Must match SITE_URL in src/config/seoMeta.js. A sitemap listing the non-www
-// host while every page self-canonicals to www reads as conflicting signals.
-export const getSiteOrigin = () => 'https://www.itcs.com.pk'
+// Must match SITE_URL in src/config/seoMeta.js.
+export const getSiteOrigin = () => 'https://itcs.com.pk'
 
 const toDateOnly = (value) => {
   if (!value) return null
@@ -65,7 +64,7 @@ const buildUrlEntry = ({ loc, lastmod }) => {
  * Blog canonical URLs are /:slug (see src/utils/blogUrls.js).
  */
 export const buildSitemapXml = async (origin) => {
-  const base = String(origin || 'https://www.itcs.com.pk').replace(/\/$/, '')
+  const base = String(origin || 'https://itcs.com.pk').replace(/\/$/, '')
 
   let dynamicEntries = []
   try {
@@ -95,7 +94,7 @@ export const buildSitemapXml = async (origin) => {
 
     tagDates.forEach((lastmod, slug) => {
       dynamicEntries.push({
-        path: `/tag/${slug}`,
+        path: `/tag/${slug}/`,
         lastmod,
       })
     })

@@ -7,9 +7,9 @@
 #      frontend (the folder containing index.html, assets/ and robots.txt).
 #   3. If a .htaccess already exists there, MERGE these rules into it rather
 #      than replacing it.
-#   4. Test:  https://www.itcs.com.pk/blog        -> 200
-#             http://itcs.com.pk/blog             -> 301 to https (www)
-#             https://www.itcs.com.pk/nonexistent -> 404, not the home page
+#   4. Test:  https://itcs.com.pk/blog             -> 200
+#             http://www.itcs.com.pk/blog          -> 301 to https (non-www)
+#             https://itcs.com.pk/nonexistent      -> 404, not the home page
 #
 # NOT auto-deployed on purpose: whether /api is reverse-proxied to the Node
 # backend (port 5000) by this same Apache instance is not verifiable from the
@@ -21,21 +21,15 @@
   RewriteEngine On
   RewriteBase /
 
-  # --- 1. Force the canonical host (https + www) ---------------------------
-  # The canonical origin used in robots.txt, sitemap.xml and every <link
-  # rel="canonical"> is https://www.itcs.com.pk, so the bare domain must 301.
+  # --- 1. Force the canonical host (https + non-www) -----------------------
+  # Canonicals, robots.txt and sitemap.xml use https://itcs.com.pk.
 
   RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP_HOST} !^www\. [NC]
-  RewriteRule ^(.*)$ https://www.itcs.com.pk/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://itcs.com.pk/$1 [R=301,L]
 
   RewriteCond %{HTTPS} =on
-  RewriteCond %{HTTP_HOST} !^www\. [NC]
-  RewriteRule ^(.*)$ https://www.itcs.com.pk/$1 [R=301,L]
-
-  RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^(.*)$ https://www.itcs.com.pk/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://itcs.com.pk/$1 [R=301,L]
 
   # --- 2. Legacy / duplicate paths -> canonical path (301) ----------------
   # The React app also redirects these client-side, but only Apache can send a
