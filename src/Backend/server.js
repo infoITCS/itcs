@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import path from 'path'
-import { existsSync, mkdirSync } from 'fs'
+import { existsSync, mkdirSync, readFileSync } from 'fs'
 import { fileURLToPath, pathToFileURL } from 'url'
 import authRoutes from './routes/authRoutes.js'
 import jobRoutes from './routes/jobRoutes.js'
@@ -24,6 +24,7 @@ import {
   getFrontendStatus,
   isMediaPath,
 } from './utils/seoRouting.js'
+import { applyTagArchiveSeo, getTagArchiveSeo } from './utils/tagPageSeo.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -304,8 +305,16 @@ app.get('*', async (req, res, next) => {
 
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')
   try {
-    const status = await getFrontendStatus(req.path)
+    const tagSeo = await getTagArchiveSeo(req.path)
+    const status = tagSeo ? 200 : await getFrontendStatus(req.path)
     if (status !== 200) res.setHeader('X-Robots-Tag', NOINDEX_HEADER)
+    if (tagSeo) {
+      res.setHeader('X-Robots-Tag', 'index, follow')
+      return res
+        .status(200)
+        .type('html')
+        .send(applyTagArchiveSeo(readFileSync(indexHtmlPath, 'utf8'), tagSeo))
+    }
     res.status(status).sendFile(indexHtmlPath, (err) => {
       if (err) next(err)
     })

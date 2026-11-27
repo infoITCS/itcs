@@ -23,6 +23,7 @@ const RANGES = { week: 7, month: 30, quarter: 90, year: 365 };
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [postsLoadFailed, setPostsLoadFailed] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const { tagSlug: tagSlugParam, authorSlug: authorSlugParam } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -64,13 +65,14 @@ export default function Blog() {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
-        const customRes = await axios.get(apiUrl("/api/custom-blogs/published")).catch(() => ({ data: [] }));
+        const customRes = await axios.get(apiUrl("/api/custom-blogs/published"));
         const formatted = sortBlogsByDate(
           (customRes.data || []).map(formatPublishedBlog)
         );
         setPosts(formatted);
       } catch (err) {
         console.error("Failed to load blogs:", err);
+        setPostsLoadFailed(true);
       } finally {
         setLoading(false);
       }
@@ -157,6 +159,7 @@ export default function Blog() {
   // API response before deciding so the skeleton state never triggers noindex.
   const noindex = seo.noindex || (
     !loading &&
+    !postsLoadFailed &&
     Boolean(activeTagSlug || activeAuthorSlug) &&
     (activeTagSlug ? taggedPosts.length : filteredPosts.length) === 0
   );

@@ -1,4 +1,4 @@
-import { formatSalary, hasSalary } from "../utils/jobFormat";
+import { formatSalary, hasSalary } from "../utils/jobFormat.js";
 
 /** Canonical site origin used for OG / canonical URLs */
 export const SITE_URL = "https://itcs.com.pk";

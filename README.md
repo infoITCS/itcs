@@ -57,7 +57,7 @@ Do not commit `.env` or use production credentials in a local environment.
 ## Other commands
 
 ```powershell
-npm run build  # Production frontend build and sitemap generation
+npm run build  # Production build, tag SEO prerendering, and sitemap generation
 npm run check  # Check that the application entry point loads
 npm run lint   # Run ESLint
 ```

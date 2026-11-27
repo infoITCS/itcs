@@ -3,6 +3,7 @@ import path from 'path';
 import axios from 'axios';
 import { fileURLToPath } from 'url';
 import { toUrlSlug } from '../src/utils/slugify.js';
+import { applyTagArchiveSeo, buildTagArchiveSeo } from '../src/Backend/utils/tagPageSeo.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -69,47 +70,56 @@ async function generate() {
   });
 
   // Fetch blogs
-  try {
-    const res = await axios.get(`${API_BASE}/custom-blogs/published`, { timeout: 15000 });
-    const blogs = Array.isArray(res.data) ? res.data : [];
-    console.log(`Fetched ${blogs.length} published blogs from API.`);
-    blogs.forEach((b) => {
-      if (!b?.slug) return;
-      const cleanSlug = String(b.slug).replace(/^\/+/, '');
-      const path = `/${cleanSlug}`;
-      entries.set(path, {
-        loc: `${BASE_URL}${path}`,
-        lastmod: toDateOnly(b.updatedAt || b.publishDate || b.createdAt),
-      });
+  const res = await axios.get(`${API_BASE}/custom-blogs/published`, { timeout: 15000 });
+  const blogs = Array.isArray(res.data) ? res.data : [];
+  console.log(`Fetched ${blogs.length} published blogs from API.`);
+  blogs.forEach((b) => {
+    if (!b?.slug) return;
+    const cleanSlug = String(b.slug).replace(/^\/+/, '');
+    const path = `/${cleanSlug}`;
+    entries.set(path, {
+      loc: `${BASE_URL}${path}`,
+      lastmod: toDateOnly(b.updatedAt || b.publishDate || b.createdAt),
     });
+  });
 
-    // Only tags attached to a published post are indexable. Empty tags are
-    // skipped because they render "No blogs found" and cause Soft 404s.
-    const tagDates = new Map();
-    blogs.forEach((b) => {
-      if (!Array.isArray(b.tags)) return;
-      const lastmod = toDateOnly(b.updatedAt || b.publishDate || b.createdAt);
-      b.tags.forEach((t) => {
-        const tagSlug = toUrlSlug(t);
-        if (!tagSlug) return;
-        if (!tagDates.has(tagSlug) || (lastmod && lastmod > tagDates.get(tagSlug))) {
-          tagDates.set(tagSlug, lastmod || null);
-        }
-      });
+  // Only tags attached to a published post are indexable.
+  const tagDates = new Map();
+  blogs.forEach((b) => {
+    if (!Array.isArray(b.tags)) return;
+    const lastmod = toDateOnly(b.updatedAt || b.publishDate || b.createdAt);
+    b.tags.forEach((tag) => {
+      const tagSlug = toUrlSlug(tag);
+      if (!tagSlug) return;
+      if (!tagDates.has(tagSlug) || (lastmod && lastmod > tagDates.get(tagSlug))) {
+        tagDates.set(tagSlug, lastmod || null);
+      }
     });
+  });
 
-    console.log(`Extracted ${tagDates.size} unique tags from blogs.`);
-    tagDates.forEach((lastmod, tagSlug) => {
-      const path = `/tag/${tagSlug}/`;
-      entries.set(path, {
-        loc: `${BASE_URL}${path}`,
-        lastmod,
-      });
-    });
-
-  } catch (err) {
-    console.warn('Could not fetch blogs from live API:', err.message);
+  const tagArchives = buildTagArchiveSeo(blogs);
+  console.log(`Extracted ${tagArchives.size} unique tags from blogs.`);
+  const distPath = path.join(__dirname, '../dist');
+  const distIndexPath = path.join(distPath, 'index.html');
+  if (!fs.existsSync(distIndexPath)) {
+    throw new Error('The production index.html is missing; run the Vite build first.');
   }
+  const indexTemplate = fs.readFileSync(distIndexPath, 'utf8');
+
+  tagArchives.forEach((seo, tagSlug) => {
+    const tagPath = `/tag/${tagSlug}/`;
+    const tagDir = path.join(distPath, 'tag', tagSlug);
+    fs.mkdirSync(tagDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(tagDir, 'index.html'),
+      applyTagArchiveSeo(indexTemplate, seo),
+      'utf8',
+    );
+    entries.set(tagPath, {
+      loc: `${BASE_URL}${tagPath}`,
+      lastmod: tagDates.get(tagSlug) || null,
+    });
+  });
 
   // Fetch jobs
   try {
@@ -165,4 +175,7 @@ async function generate() {
 
 }
 
-generate();
+generate().catch((err) => {
+  console.error('Sitemap generation failed:', err.message);
+  process.exitCode = 1;
+});
