@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import PageSEO from '../Common/PageSEO'
@@ -6,299 +5,340 @@ import itcsLogo from '../../assets/logos/itcsLogo.webp'
 import './ChatGPTPromo.scss'
 
 const plans = [
-  { name: 'Standard', price: 168, regularPrice: 240 },
-  { name: 'Premium', price: 840, regularPrice: 1200 },
+  {
+    name: 'Business Standard',
+    shortName: 'Standard',
+    price: 168,
+    regularPrice: 240,
+    description: 'A practical plan for bringing ChatGPT into your team’s everyday work.',
+  },
+  {
+    name: 'Business Premium',
+    shortName: 'Premium',
+    price: 840,
+    regularPrice: 1200,
+    description: 'A higher-capacity option for teams with broader AI requirements.',
+  },
 ]
 
 const seatTiers = [1, 10, 50, 200]
 
-const offerLink =
-  'mailto:info@itcs.com.pk?subject=ChatGPT%20Business%2030%25%20OFF%20-%20quotation%20request&body=Hello%20ITCS%2C%0A%0AI%27d%20like%20a%20promotional%20quotation%20for%20ChatGPT%20Business.%0A%0ASeats%20needed%20%281-200%29%3A%0AStandard%20or%20Premium%3A%0ACompany%20name%3A%0A'
-
-const campaigns = [
-  {
-    id: 'launch',
-    tab: '1 · Launch',
-    heroTag: 'ITCS PROMOTION',
-    heroPrefix: 'GET',
-    heroDiscount: true,
-    heroTitle: '30% OFF',
-    heroProduct: 'ChatGPT Business',
-    heroSubtitle: 'Bring ChatGPT to your team for 30% less in year one.',
-    introHeading: 'A ChatGPT Business seat for every person on your team.',
-    introParagraphs: [
-      'ITCS is offering 30% off ChatGPT Business Standard and Premium seats for the first year with an annual commitment.',
-    ],
-    pricingTitle: 'YOUR PROMOTIONAL PRICING',
-    showMainCta: true,
-    mainCta: 'REQUEST YOUR OFFER',
-    benefitsPlacement: 'after',
-    benefitsTitle: 'Where ChatGPT Business can support your team',
-    benefits: ['Research', 'Content creation', 'Analysis', 'Everyday team workflows'],
-    contactTitle: 'Ready to get started?',
-    contactCopy: 'Contact ITCS to discuss your seat requirements and request a promotional quotation.',
-    contactCta: 'REQUEST YOUR OFFER',
-    contactHref: offerLink,
-  },
-  {
-    id: 'business-value',
-    tab: '2 · Business value',
-    heroTag: '30% OFF FIRST-YEAR SEATS',
-    heroTitle: 'Is Your Business Ready to Work Smarter with AI?',
-    heroSubtitle: 'ChatGPT Business seats from $168 per annum with ITCS.',
-    introParagraphs: [
-      'AI is creating new possibilities for the way teams approach everyday work.',
-      'With ChatGPT Business, your organization can explore AI-assisted research, content drafting, brainstorming, information analysis and other business workflows.',
-      'ITCS is offering 30% off the first year of ChatGPT Business Standard and Premium seats with an annual commitment.',
-    ],
-    pricingTitle: 'YOUR ITCS PRICING',
-    showMainCta: false,
-    benefitsPlacement: 'before',
-    benefitsTitle: 'What your organization can explore',
-    benefits: ['AI-assisted research', 'Content drafting', 'Brainstorming', 'Information analysis'],
-    contactTitle: 'Evaluating AI for your team?',
-    contactCopy: 'Whether you are evaluating AI for a small team or planning adoption across a larger organization, ITCS can help you explore the available seat options.',
-    contactCta: 'TALK TO ITCS',
-    contactHref: 'mailto:info@itcs.com.pk?subject=ChatGPT%20Business%2030%25%20OFF%20-%20let%27s%20talk&body=Hello%20ITCS%2C%0A%0AI%27d%20like%20to%20talk%20about%20ChatGPT%20Business%20for%20my%20team.%0A%0ASeats%20needed%20%281-200%29%3A%0ACompany%20name%3A%0A',
-  },
-  {
-    id: 'reminder',
-    tab: '3 · Reminder',
-    heroTag: 'REMINDER',
-    heroPrefix: 'SAVE',
-    heroDiscount: true,
-    heroTitle: '30% OFF',
-    heroProduct: 'ChatGPT Business',
-    heroSubtitle: 'First-year pricing from ITCS, for 1 to 200 seats.',
-    introParagraphs: [
-      'If your organization has been considering ChatGPT Business, this is an opportunity to get started at 30% off the regular annual seat price for the first year.',
-    ],
-    pricingTitle: 'YOUR ITCS PRICING',
-    pricingNote: 'The offer is available for purchases of 1 to 200 seats with an annual commitment.',
-    showMainCta: true,
-    mainCta: 'REQUEST A QUOTATION',
-    benefitsPlacement: 'none',
-    contactTitle: 'Interested in bringing ChatGPT Business to your team?',
-    contactCopy: 'Contact ITCS to discuss your requirements and request a quotation.',
-    contactCta: 'REQUEST A QUOTATION',
-    contactHref: 'mailto:info@itcs.com.pk?subject=ChatGPT%20Business%2030%25%20OFF%20-%20quotation%20request&body=Hello%20ITCS%2C%0A%0APlease%20send%20me%20a%20quotation%20for%20ChatGPT%20Business.%0A%0ASeats%20needed%20%281-200%29%3A%0AStandard%20or%20Premium%3A%0ACompany%20name%3A%0A',
-  },
-]
-
 const formatPrice = (amount) => `$${amount.toLocaleString('en-US')}`
 
 const quoteLink = (plan, seats) => {
-  const planLabel = `ChatGPT Business ${plan.name}`
-  const subject = `${planLabel} - ${seats} ${seats === 1 ? 'seat' : 'seats'} quotation`
-  const body = `Hello ITCS,\n\nPlease send me the promotional quotation for ${planLabel}, ${seats} ${seats === 1 ? 'seat' : 'seats'} (annual commitment).\n\nCompany name:\n`
+  const seatText = seats ? `${seats} ${seats === 1 ? 'seat' : 'seats'}` : ''
+  const subject = `ChatGPT Business ${plan.shortName} - promotional quotation`
+  const body = [
+    'Hello ITCS,',
+    '',
+    `Please send me a promotional quotation for ChatGPT ${plan.name}.`,
+    `Number of seats: ${seatText}`,
+    'Company name:',
+    '',
+  ].join('\n')
   return `mailto:info@itcs.com.pk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-const ChatGPTPromo = () => {
-  const [activeCampaignIndex, setActiveCampaignIndex] = useState(0)
-  const tabRefs = useRef([])
-  const campaign = campaigns[activeCampaignIndex]
-  const renderBenefits = () => (
-    <section className="promo-benefits" aria-labelledby={`promo-benefits-title-${campaign.id}`}>
-      <p className="promo-kicker">WHY CHATGPT BUSINESS</p>
-      <h2 id={`promo-benefits-title-${campaign.id}`}>{campaign.benefitsTitle}</h2>
-      <ol>
-        {campaign.benefits.map((benefit, index) => (
-          <li key={benefit}><span>{index + 1}</span><strong>{benefit}</strong></li>
-        ))}
-      </ol>
-    </section>
-  )
+const offerLink =
+  'mailto:info@itcs.com.pk?subject=ChatGPT%20Business%2030%25%20Offer&body=Hello%20ITCS%2C%0A%0AI%27d%20like%20a%20promotional%20quotation%20for%20ChatGPT%20Business.%0A%0ANumber%20of%20seats%20%281-200%29%3A%0APlan%20%28Standard%20or%20Premium%29%3A%0ACompany%20name%3A%0A'
 
-  const handleTabKeyDown = (event, index) => {
-    let nextIndex
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % campaigns.length
-    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + campaigns.length) % campaigns.length
-    else if (event.key === 'Home') nextIndex = 0
-    else if (event.key === 'End') nextIndex = campaigns.length - 1
-    else return
+const benefits = [
+  {
+    number: '01',
+    title: 'Research',
+    description: 'Explore ideas and gather information to support your team’s work.',
+  },
+  {
+    number: '02',
+    title: 'Content drafting',
+    description: 'Create a useful first draft for documents, messages and other work.',
+  },
+  {
+    number: '03',
+    title: 'Analysis',
+    description: 'Work through information and develop clearer summaries and insights.',
+  },
+  {
+    number: '04',
+    title: 'Everyday workflows',
+    description: 'Bring AI assistance into common tasks across your organization.',
+  },
+]
 
-    event.preventDefault()
-    setActiveCampaignIndex(nextIndex)
-    tabRefs.current[nextIndex]?.focus()
-  }
+const faqs = [
+  {
+    question: 'What is the minimum number of seats?',
+    answer: 'The offer starts at 1 seat and is available for purchases of up to 200 seats.',
+  },
+  {
+    question: 'How long does the 30% discount apply?',
+    answer:
+      'The 30% promotional discount applies to the first year only. An annual commitment is required.',
+  },
+  {
+    question: 'What are the discounted annual prices?',
+    answer:
+      'Business Standard is $168 per seat per year (regularly $240). Business Premium is $840 per seat per year (regularly $1,200). Prices are shown in USD.',
+  },
+  {
+    question: 'How do I request a quotation?',
+    answer:
+      'Choose a plan and use any quote link on this page, or contact ITCS with your preferred plan and number of seats.',
+  },
+]
 
-  return (
+const ChatGPTPromo = () => (
   <div className="chatgpt-promo-page">
     <PageSEO
-      title="30% OFF ChatGPT Business | ITCS Promotion"
-      description="Get 30% off ChatGPT Business Standard and Premium seats in the first year. Annual commitment required; available for 1 to 200 seats."
+      title="ChatGPT Business Offer: Save 30% in Year One"
+      description="Get 30% off ChatGPT Business Standard and Premium seats in the first year through ITCS. Annual commitment required; available for 1 to 200 seats."
       path="/chatgpt-promo-30off"
-      breadcrumbName="ChatGPT Business Promotion"
+      breadcrumbName="ChatGPT Business Offer"
     />
     <Helmet>
-      <meta name="theme-color" content="#140a26" />
+      <meta name="theme-color" content="#130d24" />
     </Helmet>
 
-    <a className="promo-skip" href="#promo-main">Skip to offer</a>
-    <nav className="promo-campaign-tabs" role="tablist" aria-label="Campaign versions">
-      {campaigns.map((item, index) => (
-        <button
-          aria-controls="promo-campaign-panel"
-          aria-selected={activeCampaignIndex === index}
-          className={activeCampaignIndex === index ? 'is-active' : ''}
-          id={`promo-campaign-tab-${item.id}`}
-          key={item.id}
-          onClick={() => setActiveCampaignIndex(index)}
-          onKeyDown={(event) => handleTabKeyDown(event, index)}
-          ref={(element) => { tabRefs.current[index] = element }}
-          role="tab"
-          tabIndex={activeCampaignIndex === index ? 0 : -1}
-          type="button"
-        >
-          {item.tab}
-        </button>
-      ))}
-    </nav>
-    <main id="promo-main" className="promo-shell">
-      <header className="promo-brand">
-        <Link to="/" className="promo-brand__logo" aria-label="ITCS home">
-          <img src={itcsLogo} alt="ITCS - IT Consulting and Services" width="130" height="72" />
+    <a className="cp-skip-link" href="#cp-main">Skip to offer details</a>
+
+    <header className="cp-header">
+      <div className="cp-container cp-header__inner">
+        <Link className="cp-brand" to="/" aria-label="ITCS home">
+          <img src={itcsLogo} alt="ITCS" width="116" height="64" />
+          <span>IT Consulting &amp; Services</span>
         </Link>
-        <p>IT CONSULTING<br />AND SERVICES</p>
-      </header>
+        <nav className="cp-nav" aria-label="Offer navigation">
+          <a href="#cp-pricing">Plans &amp; pricing</a>
+          <a href="#cp-how-it-works">How it works</a>
+          <a href="#cp-faq">FAQs</a>
+        </nav>
+        <a className="cp-button cp-button--nav" href={offerLink}>
+          Request a quote <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
 
-      <div
-        aria-labelledby={`promo-campaign-tab-${campaign.id}`}
-        className="promo-campaign-panel"
-        id="promo-campaign-panel"
-        role="tabpanel"
-        tabIndex={0}
-      >
-        <section className="promo-hero" aria-labelledby="promo-title">
-          <p className="promo-hero__tag">{campaign.heroTag}</p>
-          {campaign.heroPrefix && <p className="promo-hero__get">{campaign.heroPrefix}</p>}
-          <h1 className={campaign.heroDiscount ? '' : 'promo-hero__statement'} id="promo-title">
-            {campaign.heroDiscount ? (
-              <>
-                <strong>30% <span>OFF</span></strong><br />{campaign.heroProduct}
-              </>
-            ) : campaign.heroTitle}
-          </h1>
-          <p className="promo-hero__subtitle">{campaign.heroSubtitle}</p>
-        </section>
+    <main id="cp-main">
+      <section className="cp-hero">
+        <div className="cp-container cp-hero__grid">
+          <div className="cp-hero__copy">
+            <p className="cp-eyebrow"><span /> ChatGPT Business, through ITCS</p>
+            <h1>Bring AI to your team. <span>Save 30% in year one.</span></h1>
+            <p className="cp-hero__lead">
+              Get ChatGPT Business Standard or Premium seats at a promotional first-year price.
+              Start with one seat, with plans for up to 200.
+            </p>
+            <div className="cp-hero__actions">
+              <a className="cp-button cp-button--primary" href={offerLink}>
+                Request your offer <span aria-hidden="true">→</span>
+              </a>
+              <a className="cp-button cp-button--secondary" href="#cp-pricing">
+                Compare plans
+              </a>
+            </div>
+            <ul className="cp-hero__terms" aria-label="Offer highlights">
+              <li>Annual commitment</li>
+              <li>1–200 seats</li>
+              <li>First year only</li>
+            </ul>
+          </div>
 
-        <section className="promo-intro">
-          {campaign.introHeading && <h2>{campaign.introHeading}</h2>}
-          {campaign.introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </section>
+          <aside className="cp-offer-card" aria-label="ChatGPT Business first-year promotional prices">
+            <div className="cp-offer-card__top">
+              <span className="cp-offer-card__mark" aria-hidden="true">ITCS</span>
+              <p>FIRST-YEAR OFFER</p>
+            </div>
+            <div className="cp-offer-card__discount">
+              <strong>30<span>%</span></strong>
+              <p>off ChatGPT Business seats</p>
+            </div>
+            <div className="cp-offer-card__prices">
+              {plans.map((plan) => (
+                <div key={plan.shortName}>
+                  <span>{plan.shortName}</span>
+                  <strong>{formatPrice(plan.price)}<small> / seat / year</small></strong>
+                </div>
+              ))}
+            </div>
+            <p className="cp-offer-card__note">Annual commitment required · USD pricing</p>
+          </aside>
+        </div>
+      </section>
 
-        {campaign.benefitsPlacement === 'before' && renderBenefits()}
+      <div className="cp-proof-strip">
+        <div className="cp-container cp-proof-strip__inner">
+          <p>Simple promotional pricing for your team</p>
+          <span><strong>30%</strong> off in year one</span>
+          <span><strong>1–200</strong> seats available</span>
+          <span><strong>2 plans</strong> to choose from</span>
+        </div>
+      </div>
 
-        <section className="promo-pricing" id="promo-pricing" aria-labelledby="promo-pricing-title">
-          <p className="promo-kicker" id="promo-pricing-title">{campaign.pricingTitle}</p>
-          <div className="promo-plan-grid">
+      <section className="cp-section cp-pricing" id="cp-pricing" aria-labelledby="cp-pricing-title">
+        <div className="cp-container">
+          <div className="cp-section-heading">
+            <p className="cp-eyebrow">Plans &amp; pricing</p>
+            <h2 id="cp-pricing-title">Choose the plan that fits your team.</h2>
+            <p>Save 30% per seat in the first year with an annual commitment.</p>
+          </div>
+
+          <div className="cp-plan-grid">
             {plans.map((plan) => (
-              <article className={`promo-plan promo-plan--${plan.name.toLowerCase()}`} key={plan.name}>
-                <a className="promo-plan__name" href="#promo-seat-pricing">
-                  <span>ChatGPT Business</span>
-                  <strong>{plan.name}</strong>
-                </a>
-                <a className="promo-plan__price" href="#promo-seat-pricing" aria-label={`${formatPrice(plan.price)} per seat per annum for ${plan.name}`}>
-                  {formatPrice(plan.price)}
-                </a>
-                <p className="promo-plan__unit">PER SEAT PER ANNUM</p>
-                <p className="promo-plan__regular">Regular price <s>{formatPrice(plan.regularPrice)}</s></p>
-                <a className="promo-plan__saving" href="#promo-seat-pricing">
-                  You save {formatPrice(plan.regularPrice - plan.price)} <span>·</span> 30%
-                </a>
-                <a className="promo-plan__offer" href="#promo-seat-pricing">
-                  View this offer <span aria-hidden="true">→</span>
+              <article className="cp-plan-card" key={plan.name}>
+                <div className="cp-plan-card__heading">
+                  <div>
+                    <p>CHATGPT BUSINESS</p>
+                    <h3>{plan.name}</h3>
+                  </div>
+                  <span>30% OFF</span>
+                </div>
+                <p className="cp-plan-card__description">{plan.description}</p>
+                <div className="cp-plan-card__price">
+                  <strong>{formatPrice(plan.price)}</strong>
+                  <span>per seat / year</span>
+                </div>
+                <div className="cp-plan-card__comparison">
+                  <span>Regularly <s>{formatPrice(plan.regularPrice)}</s> per seat / year</span>
+                  <strong>Save {formatPrice(plan.regularPrice - plan.price)} per seat</strong>
+                </div>
+                <a className="cp-button cp-button--plan" href={quoteLink(plan)}>
+                  Request {plan.shortName} pricing <span aria-hidden="true">→</span>
                 </a>
               </article>
             ))}
           </div>
-        </section>
+          <p className="cp-pricing-note">
+            Promotional prices are per seat, billed annually in USD. The discount applies to the
+            first year only.
+          </p>
+        </div>
+      </section>
 
-        {campaign.pricingNote && <p className="promo-pricing-note">{campaign.pricingNote}</p>}
-
-        {campaign.showMainCta && (
-          <div className="promo-main-cta">
-            <a href={campaign.contactHref}>{campaign.mainCta} <span aria-hidden="true">→</span></a>
+      <section className="cp-section cp-seat-pricing" aria-labelledby="cp-seat-title">
+        <div className="cp-container">
+          <div className="cp-section-heading cp-section-heading--compact">
+            <p className="cp-eyebrow">Estimate your annual investment</p>
+            <h2 id="cp-seat-title">Compare totals by team size.</h2>
+            <p>Choose a seat count to prepare a quotation request for ITCS.</p>
           </div>
-        )}
-
-        <section className="promo-seats" id="promo-seat-pricing" aria-labelledby="promo-seats-title">
-          <div className="promo-seats__heading">
-            <p className="promo-kicker">TAP YOUR TEAM SIZE</p>
-            <h2 id="promo-seats-title">See your first-year total</h2>
-            <p>Tap any price to open a pre-filled quote request to ITCS.</p>
+          <div className="cp-table-wrap">
+            <table className="cp-seat-table">
+              <thead>
+                <tr>
+                  <th scope="col">Seats</th>
+                  {plans.map((plan) => (
+                    <th scope="col" key={plan.name}>
+                      {plan.shortName}
+                      <span>{formatPrice(plan.price)} / seat / year</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {seatTiers.map((seats) => (
+                  <tr key={seats}>
+                    <th scope="row">
+                      {seats} {seats === 1 ? 'seat' : 'seats'}
+                      {seats === 1 && <span className="cp-seat-boundary">Minimum</span>}
+                      {seats === 200 && <span className="cp-seat-boundary">Maximum</span>}
+                    </th>
+                    {plans.map((plan) => (
+                      <td key={plan.name}>
+                        <a href={quoteLink(plan, seats)}>
+                          <strong>{formatPrice(plan.price * seats)}</strong>
+                          <span>Save {formatPrice((plan.regularPrice - plan.price) * seats)}</span>
+                          <small>Get a quote <b aria-hidden="true">→</b></small>
+                        </a>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p className="cp-table-note">
+            All figures show first-year annual totals at ITCS promotional prices. Available for 1 to
+            200 seats with an annual commitment.
+          </p>
+        </div>
+      </section>
 
-          <div className="promo-seat-table">
-            <div className="promo-seat-table__labels" aria-hidden="true">
-              <span />
-              {plans.map((plan) => <strong key={plan.name}>{plan.name.toUpperCase()}</strong>)}
-            </div>
-            {seatTiers.map((seats) => (
-              <div className="promo-seat-row" key={seats}>
-                <div className="promo-seat-row__count">
-                  <strong>{seats}</strong>
-                  <span>{seats === 1 ? 'seat' : 'seats'}</span>
-                  {seats === 1 && <small>MINIMUM</small>}
-                  {seats === 200 && <small>MAXIMUM</small>}
-                </div>
-                {plans.map((plan) => {
-                  const total = plan.price * seats
-                  const saving = (plan.regularPrice - plan.price) * seats
-                  return (
-                    <a
-                      className="promo-seat-quote"
-                      href={quoteLink(plan, seats)}
-                      aria-label={`Get a quote for ${seats} ${seats === 1 ? 'seat' : 'seats'} of ChatGPT Business ${plan.name}: ${formatPrice(total)}, save ${formatPrice(saving)}`}
-                      key={plan.name}
-                    >
-                      <strong>{formatPrice(total)}</strong>
-                      <span>save {formatPrice(saving)}</span>
-                      <small>GET QUOTE <b aria-hidden="true">→</b></small>
-                    </a>
-                  )
-                })}
-              </div>
+      <section className="cp-section cp-benefits" aria-labelledby="cp-benefits-title">
+        <div className="cp-container">
+          <div className="cp-section-heading">
+            <p className="cp-eyebrow">Everyday business value</p>
+            <h2 id="cp-benefits-title">Support the way your team works.</h2>
+            <p>Explore ways ChatGPT Business can fit into common team workflows.</p>
+          </div>
+          <ul className="cp-benefit-grid">
+            {benefits.map((benefit) => (
+              <li className="cp-benefit-card" key={benefit.number}>
+                <span>{benefit.number}</span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="cp-section cp-process" id="cp-how-it-works" aria-labelledby="cp-process-title">
+        <div className="cp-container cp-process__inner">
+          <div className="cp-section-heading">
+            <p className="cp-eyebrow">Getting started</p>
+            <h2 id="cp-process-title">A clear path to your offer.</h2>
+            <p>ITCS can help you review the available plans and request promotional pricing.</p>
+          </div>
+          <ol className="cp-process-list">
+            <li><span>01</span><div><h3>Choose a plan</h3><p>Compare Standard and Premium using the annual seat prices above.</p></div></li>
+            <li><span>02</span><div><h3>Share your seat count</h3><p>Tell ITCS how many seats your team needs, from 1 to 200.</p></div></li>
+            <li><span>03</span><div><h3>Request your quotation</h3><p>Contact ITCS to discuss the offer and your annual commitment.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="cp-section cp-faq" id="cp-faq" aria-labelledby="cp-faq-title">
+        <div className="cp-container cp-faq__inner">
+          <div className="cp-section-heading">
+            <p className="cp-eyebrow">Offer details</p>
+            <h2 id="cp-faq-title">Frequently asked questions.</h2>
+          </div>
+          <div className="cp-faq-list">
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+                <p>{faq.answer}</p>
+              </details>
             ))}
           </div>
-          <p className="promo-seats__note">
-            First-year totals at ITCS discounted seat prices. Available for 1 to 200 seats with an
-            annual commitment.
-          </p>
-        </section>
+        </div>
+      </section>
 
-        {campaign.benefitsPlacement === 'after' && renderBenefits()}
-
-        <section className="promo-contact">
-          <h2>{campaign.contactTitle}</h2>
-          <p>{campaign.contactCopy}</p>
-          <a href={campaign.contactHref}>{campaign.contactCta} <span aria-hidden="true">→</span></a>
-          <p className="promo-contact__email">
-            Or write to us at <a href="mailto:info@itcs.com.pk">info@itcs.com.pk</a>
-          </p>
-        </section>
-
-        <p className="promo-terms">
-          <strong>OFFER TERMS:</strong> 30% discount on ChatGPT Business Standard and Premium seats
-          with an annual commitment. Minimum 1 seat and maximum 200 seats. Discount valid for the
-          first year only.
-        </p>
-
-        <footer className="promo-footer">
-          <div className="promo-footer__rule" />
-          <img src={itcsLogo} alt="ITCS" width="64" height="35" />
-          <strong>IT CONSULTING AND SERVICES</strong>
-          <p>
-            <a href="https://www.itcs.com.pk">www.itcs.com.pk</a>
-            <span aria-hidden="true"> | </span>
-            <a href="mailto:info@itcs.com.pk">info@itcs.com.pk</a>
-          </p>
-        </footer>
-      </div>
+      <section className="cp-final-cta" aria-labelledby="cp-final-title">
+        <div className="cp-container cp-final-cta__inner">
+          <div>
+            <p className="cp-eyebrow">Talk to ITCS</p>
+            <h2 id="cp-final-title">Ready to explore ChatGPT Business for your team?</h2>
+            <p>Request a promotional quotation for 1 to 200 seats.</p>
+          </div>
+          <a className="cp-button cp-button--primary" href={offerLink}>
+            Contact our team <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
     </main>
+
+    <footer className="cp-footer">
+      <div className="cp-container cp-footer__inner">
+        <Link className="cp-brand cp-brand--footer" to="/" aria-label="ITCS home">
+          <img src={itcsLogo} alt="ITCS" width="98" height="54" />
+          <span>IT Consulting &amp; Services</span>
+        </Link>
+        <p>30% first-year discount with an annual commitment. Minimum 1 seat; maximum 200 seats.</p>
+        <a href="mailto:info@itcs.com.pk">info@itcs.com.pk</a>
+      </div>
+    </footer>
   </div>
-  )
-}
+)
 
 export default ChatGPTPromo

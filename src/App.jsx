@@ -83,11 +83,12 @@ const CustomBlogRedirect = () => {
 
 function App() {
   const location = useLocation()
+  const isPromoPage = location.pathname === '/chatgpt-promo-30off'
   const isHideLayout =
     ['/signup', '/login', '/forgot-password'].includes(location.pathname) ||
     location.pathname.startsWith('/admin') ||
     location.pathname.startsWith('/reset-password') ||
-    location.pathname === '/chatgpt-promo-30off' ||
+    isPromoPage ||
     // Must be an exact segment match — otherwise blog slugs that merely
     // start with "microsoft" (e.g. /microsoft-365-e5-update-2026) lose the
     // site header and footer.
@@ -202,7 +203,7 @@ function App() {
         </Suspense>
       </RouteErrorBoundary>
       {!isHideLayout && <Footer />}
-      {!isHideLayout && <ChatGPTPromoPopup />}
+      {(!isHideLayout || isPromoPage) && <ChatGPTPromoPopup />}
     </>
   )
 }
