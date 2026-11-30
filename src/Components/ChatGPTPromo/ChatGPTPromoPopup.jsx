@@ -52,20 +52,35 @@ const ChatGPTPromoPopup = () => {
       >
         <span aria-hidden="true">×</span>
       </button>
-      <p className="chatgpt-promo-popup__eyebrow">ITCS · LIMITED-TIME OFFER</p>
-      <h2 id="chatgpt-promo-popup-title">ChatGPT Business for your team.</h2>
-      <p className="chatgpt-promo-popup__description" id="chatgpt-promo-popup-description">
-        Save 30% in year one. Standard from <strong>$168</strong> or Premium from{' '}
-        <strong>$840</strong> per seat / year.
+      <p className="chatgpt-promo-popup__eyebrow">
+        <span>CHATGPT BUSINESS</span>
+        <strong>ITCS OFFER</strong>
       </p>
+      <h2 id="chatgpt-promo-popup-title">Save 30% on ChatGPT Business.</h2>
+      <p className="chatgpt-promo-popup__description" id="chatgpt-promo-popup-description">
+        First-year offer on annual Standard and Premium seats.
+      </p>
+      <div className="chatgpt-promo-popup__plans" aria-label="Promotional annual seat prices">
+        <div>
+          <span>Business Standard</span>
+          <p><strong>$168</strong><small>per seat / year</small></p>
+        </div>
+        <div>
+          <span>Business Premium</span>
+          <p><strong>$840</strong><small>per seat / year</small></p>
+        </div>
+      </div>
       <a
         className="chatgpt-promo-popup__link"
         href={offerUrl}
         onClick={() => setIsOpen(false)}
       >
-        Explore the offer <span aria-hidden="true">→</span>
+        View plans &amp; pricing <span aria-hidden="true">→</span>
       </a>
-      <p className="chatgpt-promo-popup__terms">Annual commitment · 1–200 seats · First year only</p>
+      <p className="chatgpt-promo-popup__terms">
+        1–200 seats <span aria-hidden="true">·</span> Annual commitment <span aria-hidden="true">·</span>{' '}
+        First year only
+      </p>
     </aside>
   )
 }

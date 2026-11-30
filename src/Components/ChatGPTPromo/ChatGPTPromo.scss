@@ -1,17 +1,17 @@
 .chatgpt-promo-page {
-  --cp-bg: #130d24;
-  --cp-bg-deep: #100a1d;
-  --cp-panel: #1c1430;
-  --cp-panel-light: #241a3b;
-  --cp-purple: #8b5cf6;
-  --cp-lilac: #c4a7ff;
-  --cp-text: #f8f6fc;
-  --cp-muted: #b7aec8;
-  --cp-line: rgba(224, 212, 255, 0.13);
+  --cp-bg: var(--bg-primary, #130d24);
+  --cp-bg-deep: var(--bg-secondary, #0d0a18);
+  --cp-panel: var(--bg-card, rgba(26, 17, 51, 0.7));
+  --cp-panel-light: #1a1133;
+  --cp-purple: var(--accent-purple, #7c3aed);
+  --cp-lilac: var(--accent-purple-light-3, #c084fc);
+  --cp-text: var(--text-primary, #fff);
+  --cp-muted: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  --cp-line: var(--border-color, rgba(255, 255, 255, 0.1));
   color: var(--cp-text);
   background: var(--cp-bg);
   font-family: Poppins, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   min-height: 100vh;
   overflow: hidden;
@@ -44,9 +44,9 @@
 
   .cp-container {
     margin: 0 auto;
-    max-width: 1160px;
-    padding-left: 28px;
-    padding-right: 28px;
+    max-width: 1240px;
+    padding-left: 32px;
+    padding-right: 32px;
     width: 100%;
   }
 
@@ -68,17 +68,17 @@
   .cp-button {
     align-items: center;
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
     display: inline-flex;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     gap: 11px;
     justify-content: center;
     line-height: 1.2;
-    min-height: 47px;
-    padding: 0 20px;
+    min-height: 50px;
+    padding: 0 22px;
     transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 
     &:hover {
@@ -92,11 +92,11 @@
   }
 
   .cp-button--primary {
-    background: #8b5cf6;
+    background: var(--accent-gradient, linear-gradient(135deg, #7c3aed, #a855f7));
     color: #fff;
 
     &:hover {
-      background: #9a70f7;
+      background: var(--accent-purple-hover, #6d28d9);
     }
   }
 
@@ -132,7 +132,7 @@
     align-items: center;
     color: var(--cp-lilac);
     display: flex;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     gap: 9px;
     letter-spacing: 0.12em;
@@ -149,7 +149,7 @@
   }
 
   .cp-hero h1 {
-    font-size: clamp(42px, 5vw, 63px);
+    font-size: clamp(46px, 5.2vw, 68px);
     font-weight: 600;
     letter-spacing: -0.055em;
     margin-bottom: 20px;
@@ -162,7 +162,7 @@
 
   .cp-hero__lead {
     color: #c6bfd2;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.85;
     margin-bottom: 28px;
     max-width: 590px;
@@ -178,7 +178,7 @@
     color: #ada4bd;
     display: flex;
     flex-wrap: wrap;
-    font-size: 10px;
+    font-size: 11px;
     gap: 0;
     list-style: none;
     margin: 29px 0 0;
@@ -204,11 +204,11 @@
       radial-gradient(ellipse at 100% 0, rgba(142, 92, 246, 0.19), transparent 53%),
       linear-gradient(145deg, #221838, #191229 75%);
     border: 1px solid rgba(209, 189, 255, 0.22);
-    border-radius: 15px;
+    border-radius: 16px;
     box-shadow: 0 25px 70px rgba(6, 3, 14, 0.26);
     justify-self: end;
     max-width: 410px;
-    padding: 30px 32px 26px;
+    padding: 34px 34px 29px;
     width: 100%;
   }
 
@@ -221,7 +221,7 @@
 
     p {
       color: #c9c0d8;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.13em;
       margin: 0;
@@ -250,7 +250,7 @@
 
     strong {
       color: #d3beff;
-      font-size: 72px;
+      font-size: 78px;
       font-weight: 500;
       letter-spacing: -0.08em;
       line-height: 0.95;
@@ -263,7 +263,7 @@
 
     p {
       color: #eee8f7;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.5;
       margin: 0;
       max-width: 100px;
@@ -288,25 +288,25 @@
 
     span {
       color: #c8bfd7;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     strong {
       color: #fff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
     }
 
     small {
       color: #aaa1ba;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 400;
     }
   }
 
   .cp-offer-card__note {
     color: #aaa1ba;
-    font-size: 9px;
+    font-size: 10px;
     margin: 9px 0 0;
   }
 
@@ -321,18 +321,18 @@
     display: flex;
     gap: 35px;
     justify-content: space-between;
-    min-height: 72px;
+    min-height: 80px;
 
     p {
       color: #e8e2f0;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       margin: 0 auto 0 0;
     }
 
     span {
       color: #b5acc4;
-      font-size: 10px;
+      font-size: 11px;
       white-space: nowrap;
     }
 
@@ -343,8 +343,8 @@
   }
 
   .cp-section {
-    padding: 86px 0 !important;
-    scroll-margin-top: 112px;
+    padding: 96px 0 !important;
+    scroll-margin-top: 124px;
   }
 
   .cp-pricing {
@@ -353,7 +353,7 @@
 
   .cp-section-heading {
     margin: 0 auto 38px;
-    max-width: 690px;
+    max-width: 760px;
     text-align: center;
 
     .cp-eyebrow {
@@ -362,31 +362,39 @@
     }
 
     h2 {
-      font-size: clamp(29px, 3.4vw, 39px);
+      font-size: clamp(32px, 3.8vw, 44px);
       font-weight: 500;
       margin-bottom: 12px;
     }
 
     > p:last-child {
       color: var(--cp-muted);
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 0;
     }
   }
 
   .cp-plan-grid {
     display: grid;
-    gap: 18px;
+    gap: 20px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin: 0 auto;
-    max-width: 900px;
+    max-width: 960px;
   }
 
   .cp-plan-card {
-    background: linear-gradient(145deg, #201731, #1a1328);
-    border: 1px solid rgba(224, 212, 255, 0.15);
-    border-radius: 12px;
-    padding: 27px 28px 25px;
+    background: linear-gradient(145deg, rgba(31, 22, 50, 0.96), rgba(22, 15, 36, 0.98));
+    border: 1px solid var(--cp-line);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(5, 2, 12, 0.16);
+    padding: 30px;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+
+    &:hover {
+      border-color: rgba(168, 85, 247, 0.38);
+      box-shadow: 0 20px 46px rgba(5, 2, 12, 0.26);
+      transform: translateY(-3px);
+    }
   }
 
   .cp-plan-card__heading {
@@ -397,14 +405,14 @@
 
     p {
       color: #aea4bf;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.11em;
       margin-bottom: 7px;
     }
 
     h3 {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 500;
       margin-bottom: 0;
     }
@@ -414,7 +422,7 @@
       border: 1px solid rgba(177, 143, 255, 0.28);
       border-radius: 4px;
       color: #d2bdff;
-      font-size: 8px;
+      font-size: 9px;
       font-weight: 600;
       letter-spacing: 0.05em;
       padding: 5px 7px;
@@ -424,10 +432,10 @@
 
   .cp-plan-card__description {
     color: #b9b0c7;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.7;
     margin: 14px 0 17px;
-    min-height: 38px;
+    min-height: 44px;
   }
 
   .cp-plan-card__price {
@@ -437,7 +445,7 @@
 
     strong {
       color: #fff;
-      font-size: 37px;
+      font-size: 42px;
       font-weight: 500;
       letter-spacing: -0.055em;
       line-height: 1.1;
@@ -445,7 +453,7 @@
 
     span {
       color: #b9b0c7;
-      font-size: 10px;
+      font-size: 11px;
     }
   }
 
@@ -455,7 +463,7 @@
     color: #ada4bd;
     display: flex;
     flex-wrap: wrap;
-    font-size: 9px;
+    font-size: 11px;
     gap: 6px 12px;
     justify-content: space-between;
     margin-top: 10px;
@@ -463,7 +471,7 @@
 
     strong {
       color: #cbb6ff;
-      font-size: 9px;
+      font-size: 11px;
       font-weight: 500;
     }
   }
@@ -472,13 +480,13 @@
     background: rgba(255, 255, 255, 0.045);
     border-color: rgba(224, 212, 255, 0.23);
     color: #f5f0ff;
-    font-size: 11px;
-    margin-top: 18px;
-    min-height: 42px;
+    font-size: 12px;
+    margin-top: 20px;
+    min-height: 46px;
     width: 100%;
 
     &:hover {
-      background: rgba(139, 92, 246, 0.15);
+      background: rgba(124, 58, 237, 0.18);
       border-color: rgba(190, 160, 255, 0.45);
     }
   }
@@ -486,7 +494,7 @@
   .cp-pricing-note,
   .cp-table-note {
     color: #9188a2;
-    font-size: 9px;
+    font-size: 10px;
     line-height: 1.6;
     margin: 17px auto 0;
     max-width: 900px;
@@ -505,7 +513,7 @@
 
   .cp-table-wrap {
     border: 1px solid rgba(224, 212, 255, 0.15);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
   }
 
@@ -527,7 +535,7 @@
 
     thead th {
       color: #ddd4eb;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 500;
       padding-bottom: 13px;
       padding-top: 16px;
@@ -535,7 +543,7 @@
       span {
         color: #9d93ac;
         display: block;
-        font-size: 8px;
+        font-size: 10px;
         font-weight: 400;
         margin-top: 4px;
       }
@@ -552,7 +560,7 @@
 
     tbody th {
       color: #f1ecf7;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -572,19 +580,19 @@
 
     tbody td strong {
       color: #fff;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       transition: color 160ms ease;
     }
 
     tbody td span {
       color: #a99eba;
-      font-size: 8px;
+      font-size: 10px;
     }
 
     tbody td small {
       color: #c4a7ff;
-      font-size: 9px;
+      font-size: 10px;
       margin-top: 2px;
     }
 
@@ -596,7 +604,7 @@
   .cp-seat-boundary {
     color: #bca3f7;
     display: block;
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 400;
     margin-top: 1px;
   }
@@ -617,29 +625,35 @@
   }
 
   .cp-benefit-card {
-    background: rgba(255, 255, 255, 0.025);
+    background: linear-gradient(145deg, rgba(31, 22, 50, 0.74), rgba(21, 15, 35, 0.8));
     border: 1px solid var(--cp-line);
-    border-radius: 9px;
-    min-height: 173px;
-    padding: 20px 19px;
+    border-radius: 12px;
+    min-height: 190px;
+    padding: 22px;
+    transition: border-color 180ms ease, transform 180ms ease;
+
+    &:hover {
+      border-color: rgba(168, 85, 247, 0.34);
+      transform: translateY(-3px);
+    }
 
     > span {
       color: #b89af7;
       display: block;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.08em;
-      margin-bottom: 22px;
+      margin-bottom: 25px;
     }
 
     h3 {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       margin-bottom: 8px;
     }
 
     p {
       color: #aaa1ba;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.7;
       margin-bottom: 0;
     }
@@ -697,14 +711,14 @@
     }
 
     h3 {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 500;
       margin-bottom: 5px;
     }
 
     p {
       color: #aaa1ba;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.65;
       margin: 0;
     }
@@ -744,7 +758,7 @@
       color: #f0ebf7;
       cursor: pointer;
       display: flex;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 500;
       justify-content: space-between;
       list-style: none;
@@ -768,7 +782,7 @@
 
     details p {
       color: #aaa1ba;
-      font-size: 10px;
+      font-size: 12px;
       line-height: 1.7;
       margin: 10px 28px 0 0;
     }
@@ -780,7 +794,7 @@
       #211633 !important;
     border-bottom: 1px solid var(--cp-line) !important;
     border-top: 1px solid var(--cp-line) !important;
-    padding: 49px 0 !important;
+    padding: 58px 0 !important;
   }
 
   .cp-final-cta__inner {
@@ -794,7 +808,7 @@
     }
 
     h2 {
-      font-size: clamp(23px, 3vw, 32px);
+      font-size: clamp(26px, 3vw, 36px);
       font-weight: 500;
       margin-bottom: 8px;
       max-width: 690px;
@@ -802,7 +816,7 @@
 
     p:last-child {
       color: #b7aec8;
-      font-size: 11px;
+      font-size: 13px;
       margin: 0;
     }
 
@@ -852,11 +866,11 @@
     }
 
     .cp-hero__lead {
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .cp-hero__terms {
-      font-size: 9px;
+      font-size: 10px;
       margin-top: 22px;
     }
 
@@ -889,7 +903,7 @@
     }
 
     .cp-proof-strip__inner span {
-      font-size: 9px;
+      font-size: 10px;
     }
 
     .cp-section {
@@ -901,7 +915,7 @@
     }
 
     .cp-section-heading h2 {
-      font-size: 29px;
+      font-size: 30px;
     }
 
     .cp-plan-grid {
