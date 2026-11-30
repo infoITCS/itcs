@@ -1,7 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
 import PageSEO from '../Common/PageSEO'
-import itcsLogo from '../../assets/logos/itcsLogo.webp'
 import './ChatGPTPromo.scss'
 
 const plans = [
@@ -100,23 +98,6 @@ const ChatGPTPromo = () => (
     </Helmet>
 
     <a className="cp-skip-link" href="#cp-main">Skip to offer details</a>
-
-    <header className="cp-header">
-      <div className="cp-container cp-header__inner">
-        <Link className="cp-brand" to="/" aria-label="ITCS home">
-          <img src={itcsLogo} alt="ITCS" width="116" height="64" />
-          <span>IT Consulting &amp; Services</span>
-        </Link>
-        <nav className="cp-nav" aria-label="Offer navigation">
-          <a href="#cp-pricing">Plans &amp; pricing</a>
-          <a href="#cp-how-it-works">How it works</a>
-          <a href="#cp-faq">FAQs</a>
-        </nav>
-        <a className="cp-button cp-button--nav" href={offerLink}>
-          Request a quote <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </header>
 
     <main id="cp-main">
       <section className="cp-hero">
@@ -327,17 +308,6 @@ const ChatGPTPromo = () => (
         </div>
       </section>
     </main>
-
-    <footer className="cp-footer">
-      <div className="cp-container cp-footer__inner">
-        <Link className="cp-brand cp-brand--footer" to="/" aria-label="ITCS home">
-          <img src={itcsLogo} alt="ITCS" width="98" height="54" />
-          <span>IT Consulting &amp; Services</span>
-        </Link>
-        <p>30% first-year discount with an annual commitment. Minimum 1 seat; maximum 200 seats.</p>
-        <a href="mailto:info@itcs.com.pk">info@itcs.com.pk</a>
-      </div>
-    </footer>
   </div>
 )
 
