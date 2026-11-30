@@ -49,6 +49,13 @@ const utilityPaths = new Set([
   '/reset-password',
 ])
 
+const reservedPaths = new Set([
+  ...staticPaths,
+  ...clientRedirectPaths,
+  ...utilityPaths,
+  '/admin',
+])
+
 /** Paths removed permanently: return 410 Gone instead of a Soft 404. */
 export const getGonePaths = () => new Set(
   String(process.env.GONE_PATHS || '')
@@ -71,6 +78,13 @@ export const isMediaPath = (pathname) => {
 /** A path that looks like a file (missing image/js/css/pdf) is never a page. */
 export const hasFileExtension = (pathname) =>
   /\.[a-z0-9]{2,8}$/i.test(String(pathname || '').split(/[?#]/)[0])
+
+export const getBlogSlugFromPath = (pathname) => {
+  const normalizedPath = String(pathname || '').split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  if (reservedPaths.has(normalizedPath) || hasFileExtension(normalizedPath)) return null
+
+  return normalizedPath.match(/^\/([a-z0-9-]+)$/i)?.[1] || null
+}
 
 /**
  * Single source of truth for HTTP status codes on frontend routes.
@@ -116,9 +130,9 @@ export const isKnownFrontendPath = async (pathname) => {
     return Boolean(job && job.isActive !== false)
   }
 
-  const blogMatch = normalizedPath.match(/^\/([a-z0-9-]+)$/i)
-  if (blogMatch) {
-    const blog = await findBlogOneBySlug(blogMatch[1])
+  const blogSlug = getBlogSlugFromPath(normalizedPath)
+  if (blogSlug) {
+    const blog = await findBlogOneBySlug(blogSlug)
     return blog?.status === 'published'
   }
 

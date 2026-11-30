@@ -19,6 +19,7 @@ import {
   isMediaPath,
 } from '../src/Backend/utils/seoRouting.js';
 import { applyTagArchiveSeo, getTagArchiveSeo } from '../src/Backend/utils/tagPageSeo.js';
+import { applyPublishedBlogPageSeo, getPublishedBlogPageSeo } from '../src/Backend/utils/blogPageSeo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.resolve(__dirname, '../dist');
@@ -198,7 +199,8 @@ app.get('*', async (req, res, next) => {
 
   try {
     const tagSeo = await getTagArchiveSeo(req.path);
-    const status = tagSeo ? 200 : await getFrontendStatus(req.path);
+    const blogSeo = tagSeo ? null : await getPublishedBlogPageSeo(req.path);
+    const status = tagSeo || blogSeo ? 200 : await getFrontendStatus(req.path);
     if (status !== 200) res.setHeader('X-Robots-Tag', NOINDEX_HEADER);
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     if (tagSeo) {
@@ -207,6 +209,13 @@ app.get('*', async (req, res, next) => {
         .status(200)
         .type('html')
         .send(applyTagArchiveSeo(fs.readFileSync(indexHtmlPath, 'utf8'), tagSeo));
+    }
+    if (blogSeo) {
+      res.setHeader('X-Robots-Tag', 'index, follow');
+      return res
+        .status(200)
+        .type('html')
+        .send(applyPublishedBlogPageSeo(fs.readFileSync(indexHtmlPath, 'utf8'), blogSeo));
     }
     return res.status(status).sendFile(indexHtmlPath, (err) => {
       if (err) next(err);

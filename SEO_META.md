@@ -10,6 +10,7 @@ Reference for unique **meta titles** and **meta descriptions** on every public p
 |--------|------|------|
 | Meta copy (source of truth) | `src/config/seoMeta.js` | All static titles & descriptions |
 | Helmet wrapper | `src/Components/Common/PageSEO.jsx` | Sets `<title>`, description, canonical, Open Graph, Twitter |
+| Blog response metadata | `src/Backend/utils/blogPageSeo.js`, `src/Backend/utils/headSeo.js` | Sends each published post's canonical and indexable metadata in the initial HTML |
 | App provider | `src/main.jsx` | Wraps the app in `HelmetProvider` |
 | Default HTML fallback | `index.html` | Base title/description before React hydrates |
 
@@ -61,7 +62,7 @@ These titles/descriptions are generated at runtime.
 
 | URL pattern | Type | Meta title pattern | Meta description pattern | Notes |
 |-------------|------|--------------------|--------------------------|--------|
-| `/{blog-slug}` | Blog post | CMS `metaTitle`, or `{Post Title} \| ITCS Blog` | CMS `metaDescription` / excerpt (max 160 chars), or auto fallback from title | Set fields in Admin → Add/Edit Custom Blog |
+| `/{blog-slug}` | Blog post | CMS `metaTitle`, or `{Post Title} \| ITCS Insights` | CMS `metaDescription` / excerpt (max 160 chars), or auto fallback from title | Published posts return `index, follow`, a per-post canonical, and article metadata before React loads |
 | `/careers/{job-slug}` | Job detail | `{Job Title} \| Careers at ITCS` | `Apply for {Job Title} [in {location}] at ITCS…` | Built via `jobSeoFromJob()` |
 | `/tag/{tag}` | Tag landing page | `{Tag} Articles, Guides & Insights \| ITCS Blog` | Explore practical tutorials, enterprise architecture guides, and technical insights on {Tag}… plus article count. | **Indexable** keyword landing page in sitemap when at least one published post carries the tag. Empty/unknown tags return 404 + `noindex`. |
 | `/author/{author}` | Author filter | `Articles by {Author} \| ITCS Expert Authors` | Read technical articles and strategic IT commentary by {Author}… | **noindex, nofollow** (thin listing) |
@@ -75,6 +76,8 @@ When publishing a custom blog, fill:
 - **Meta Description** (recommended 50–160 characters)
 
 These are applied on the public post page via `blogSeoFromArticle()` in `seoMeta.js`.
+
+The dynamic `/sitemap.xml` includes every published post and each tag used by a published post. It reflects newly published posts on the next sitemap request (cached for up to five minutes). Sitemap discovery and `index, follow` make a page eligible to be indexed; Google still decides when and whether to index it.
 
 ---
 

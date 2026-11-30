@@ -20,6 +20,7 @@ export const STATIC_SITEMAP_PATHS = [
   { path: '/network-solutions/support', changefreq: 'monthly', priority: '0.7' },
   { path: '/web-development', changefreq: 'monthly', priority: '0.8' },
   { path: '/ai', changefreq: 'weekly', priority: '0.9' },
+  { path: '/chatgpt-promo-30off', changefreq: 'weekly', priority: '0.8' },
   { path: '/microsoft', changefreq: 'weekly', priority: '0.9' },
   { path: '/microsoft/ai-workforce', changefreq: 'weekly', priority: '0.9' },
   { path: '/microsoft/ai-business-process', changefreq: 'weekly', priority: '0.9' },
@@ -67,41 +68,35 @@ export const buildSitemapXml = async (origin) => {
   const base = String(origin || 'https://itcs.com.pk').replace(/\/$/, '')
 
   let dynamicEntries = []
-  try {
-    const publishedBlogs = await findBlogPublishedSummaries()
-    dynamicEntries.push(
-      ...publishedBlogs
-        .filter((b) => b?.slug)
-        .map((b) => ({
-          path: `/${String(b.slug).replace(/^\/+/, '')}`,
-          lastmod: toDateOnly(b.updatedAt || b.publishDate || b.createdAt),
-        })),
-    )
+  const publishedBlogs = await findBlogPublishedSummaries()
+  dynamicEntries.push(
+    ...publishedBlogs
+      .filter((b) => b?.slug)
+      .map((b) => ({
+        path: `/${String(b.slug).replace(/^\/+/, '')}`,
+        lastmod: toDateOnly(b.updatedAt || b.publishDate || b.createdAt),
+      })),
+  )
 
-    // Indexable tag landing pages. Only tags attached to a published post are
-    // emitted — never empty/orphan tags (a guaranteed Soft 404 in GSC).
-    const tagDates = new Map()
-    publishedBlogs.forEach((b) => {
-      ;(b?.tags || []).forEach((t) => {
-        const slug = toUrlSlug(t)
-        if (!slug) return
-        const date = toDateOnly(b.updatedAt || b.publishDate || b.createdAt)
-        if (!tagDates.has(slug) || (date && date > tagDates.get(slug))) {
-          tagDates.set(slug, date || null)
-        }
-      })
+  // Only published posts contribute URLs, so every emitted tag archive has content.
+  const tagDates = new Map()
+  publishedBlogs.forEach((b) => {
+    ;(b?.tags || []).forEach((t) => {
+      const slug = toUrlSlug(t)
+      if (!slug) return
+      const date = toDateOnly(b.updatedAt || b.publishDate || b.createdAt)
+      if (!tagDates.has(slug) || (date && date > tagDates.get(slug))) {
+        tagDates.set(slug, date || null)
+      }
     })
+  })
 
-    tagDates.forEach((lastmod, slug) => {
-      dynamicEntries.push({
-        path: `/tag/${slug}/`,
-        lastmod,
-      })
+  tagDates.forEach((lastmod, slug) => {
+    dynamicEntries.push({
+      path: `/tag/${slug}/`,
+      lastmod,
     })
-  } catch (error) {
-    // Still return static pages if DB is unavailable
-    console.error('Sitemap blog fetch failed:', error.message)
-  }
+  })
 
   try {
     const jobs = await findAllJobs()

@@ -25,6 +25,7 @@ const BlogDetail = () => {
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [notFound, setNotFound] = useState(false);
   const [relatedPosts, setRelatedPosts] = useState([]);
 
   const cleanContent = (html) => {
@@ -51,10 +52,12 @@ const BlogDetail = () => {
       try {
         setLoading(true);
         setError(null);
+        setNotFound(false);
         const res = await axios.get(apiUrl(`/api/custom-blogs/slug/${postKey}`));
 
         if (!res.data || !res.data.title || (res.data.status && res.data.status !== "published")) {
           setError("Blog post not found");
+          setNotFound(true);
           setArticle(null);
           return;
         }
@@ -76,6 +79,7 @@ const BlogDetail = () => {
         });
       } catch (err) {
         setError(err.response?.data?.error || "Failed to load blog post");
+        setNotFound(err.response?.status === 404);
         setArticle(null);
       } finally {
         setLoading(false);
@@ -125,7 +129,12 @@ const BlogDetail = () => {
   
   if (error) return (
     <div className="blog-detail-error">
-      <PageSEO title="Blog Not Found | ITCS" description={SEO_META.blog.description} path="/blog" noindex />
+      <PageSEO
+        title={notFound ? "Blog Not Found | ITCS" : "Article Temporarily Unavailable | ITCS"}
+        description={SEO_META.blog.description}
+        path={postKey ? `/${postKey}` : "/blog"}
+        noindex={notFound}
+      />
       <h2>Oops!</h2><p>{error}</p><Link to="/blog" className="back-btn">Go Back</Link>
     </div>
   );
@@ -149,6 +158,7 @@ const BlogDetail = () => {
           path={seo.path}
           image={seo.image}
           type="article"
+          noindex={false}
           breadcrumbName={article.title}
           schema={blogPostingSchema({ article, path: seo.path })}
         />
