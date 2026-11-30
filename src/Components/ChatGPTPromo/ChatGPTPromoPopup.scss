@@ -1,0 +1,158 @@
+.chatgpt-promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000000;
+  padding: 22px;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 4, 16, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.chatgpt-promo-popup {
+  width: min(100%, 480px);
+  padding: 42px 42px 32px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #7a1fd6;
+  border-radius: 24px;
+  color: #fff;
+  background-color: #3b0764;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 72% 14%, rgba(221, 200, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 88% 64%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 30% 78%, rgba(196, 181, 253, 0.6), transparent),
+    radial-gradient(1px 1px at 55% 48%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 8% 52%, rgba(221, 200, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 62% 90%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(120px 90px at 50% 0%, rgba(161, 0, 242, 0.22), transparent),
+    linear-gradient(135deg, #8a0fe0 0%, #3b0764 55%, #1e1139 100%);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55), 0 0 36px rgba(161, 0, 242, 0.35);
+  text-align: center;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.chatgpt-promo-popup__close {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(215, 195, 255, 0.2);
+  border-radius: 50%;
+  color: #ddd2eb;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chatgpt-promo-popup__eyebrow {
+  margin: 0;
+  color: #c4b5fd;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.chatgpt-promo-popup__discount {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 5.4rem;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+
+.chatgpt-promo-popup__discount span {
+  color: #c4b5fd;
+  font-size: 2.7rem;
+}
+
+.chatgpt-promo-popup__discount b {
+  display: block;
+  margin-top: -3px;
+  color: #c4b5fd;
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 0.43em;
+}
+
+.chatgpt-promo-popup h2 {
+  margin: 17px 0 0;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.chatgpt-promo-popup__copy {
+  max-width: 360px;
+  margin: 12px auto 21px;
+  color: #c9bfd5;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.chatgpt-promo-popup__copy strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.chatgpt-promo-popup__cta {
+  min-height: 49px;
+  padding: 0 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #b79cff;
+  border-radius: 14px;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.42);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.chatgpt-promo-popup__cta:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 25px rgba(167, 139, 250, 0.68);
+}
+
+.chatgpt-promo-popup__details {
+  display: inline-block;
+  margin-top: 17px;
+  color: #d1c2e5 !important;
+  font-size: 0.78rem;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.chatgpt-promo-popup__note {
+  margin: 19px 0 0;
+  color: #9e91ad;
+  font-size: 0.68rem;
+}
+
+.chatgpt-promo-popup :focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .chatgpt-promo-popup {
+    padding: 39px 24px 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatgpt-promo-overlay *,
+  .chatgpt-promo-overlay *::before,
+  .chatgpt-promo-overlay *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

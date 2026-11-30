@@ -29,6 +29,7 @@ const STATIC_PATHS = [
   { path: '/network-solutions/support', changefreq: 'monthly', priority: '0.7' },
   { path: '/web-development', changefreq: 'monthly', priority: '0.8' },
   { path: '/ai', changefreq: 'weekly', priority: '0.9' },
+  { path: '/chatgpt-promo-30off', changefreq: 'weekly', priority: '0.8' },
   { path: '/microsoft', changefreq: 'weekly', priority: '0.9' },
   { path: '/microsoft/ai-workforce', changefreq: 'weekly', priority: '0.9' },
   { path: '/microsoft/ai-business-process', changefreq: 'weekly', priority: '0.9' },

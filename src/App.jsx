@@ -7,6 +7,7 @@ import { lazyWithRetry } from './utils/lazyWithRetry'
 import Header from './Components/Header/Header'
 import Footer from './Components/Footer/Footer'
 import AdminRoute from './Components/AdminPanel/AdminRoute'
+import ChatGPTPromoPopup from './Components/ChatGPTPromo/ChatGPTPromoPopup'
 import { Route, Routes, useLocation, Navigate, useParams } from 'react-router-dom'
 
 const Home = lazyWithRetry(() => import('./Components/Home/Home'))
@@ -43,6 +44,7 @@ const NotFound = lazyWithRetry(() => import('./Components/NotFound/NotFound'))
 const Privacy = lazyWithRetry(() => import('./Components/Privacy/Privacy'))
 const AI = lazyWithRetry(() => import('./Components/Services-Dropdown/AI/AI'))
 const MicrosoftHub = lazyWithRetry(() => import('./Components/MicrosoftSolutions/MicrosoftHub'))
+const ChatGPTPromo = lazyWithRetry(() => import('./Components/ChatGPTPromo/ChatGPTPromo'))
 const AIWorkforcePage = lazyWithRetry(() =>
   import('./Components/MicrosoftSolutions/pages').then((m) => ({ default: m.AIWorkforcePage }))
 )
@@ -85,6 +87,7 @@ function App() {
     ['/signup', '/login', '/forgot-password'].includes(location.pathname) ||
     location.pathname.startsWith('/admin') ||
     location.pathname.startsWith('/reset-password') ||
+    location.pathname === '/chatgpt-promo-30off' ||
     // Must be an exact segment match — otherwise blog slugs that merely
     // start with "microsoft" (e.g. /microsoft-365-e5-update-2026) lose the
     // site header and footer.
@@ -119,6 +122,7 @@ function App() {
             <Route path="/network-solutions/support" element={<NetworkSupport />} />
             <Route path="/web-development" element={<WebDevelopment />} />
             <Route path="/ai" element={<AI />} />
+            <Route path="/chatgpt-promo-30off" element={<ChatGPTPromo />} />
 
             {/* Microsoft Solution Area landings — separate chrome from main site */}
             <Route path="/microsoft" element={<MicrosoftHub />} />
@@ -198,6 +202,7 @@ function App() {
         </Suspense>
       </RouteErrorBoundary>
       {!isHideLayout && <Footer />}
+      {!isHideLayout && <ChatGPTPromoPopup />}
     </>
   )
 }
