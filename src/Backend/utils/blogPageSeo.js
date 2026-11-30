@@ -1,6 +1,12 @@
 import { findBlogOneBySlug } from '../models/dbHelpers.js'
 import { blogSeoFromArticle, SITE_URL } from '../../config/seoMeta.js'
-import { applyHeadSeo } from './headSeo.js'
+import {
+  applyHeadSeo,
+  escapeHtml,
+  htmlToPlainText,
+  injectJsonData,
+  injectRootHtml,
+} from './headSeo.js'
 import { getBlogSlugFromPath } from './seoRouting.js'
 
 export const buildPublishedBlogSeo = (blog) => {
@@ -22,6 +28,22 @@ export const buildPublishedBlogSeo = (blog) => {
     canonicalUrl: `${SITE_URL}${path}`,
     type: 'article',
     robots: 'index, follow',
+    articleTitle: blog.title,
+    articleText: htmlToPlainText(blog.content),
+    initialBlog: {
+      status: 'published',
+      title: blog.title,
+      slug: blog.slug,
+      content: blog.content || '',
+      featuredImage: blog.featuredImage || '',
+      ogImage: blog.ogImage || '',
+      publishDate: blog.publishDate || blog.createdAt || null,
+      author: blog.author || '',
+      tags: Array.isArray(blog.tags) ? blog.tags : [],
+      metaTitle: blog.metaTitle || '',
+      metaDescription: blog.metaDescription || blog.excerpt || '',
+      excerpt: blog.excerpt || '',
+    },
   }
 }
 
@@ -33,5 +55,15 @@ export const getPublishedBlogPageSeo = async (pathname) => {
   return buildPublishedBlogSeo(blog)
 }
 
-export const applyPublishedBlogPageSeo = (html, seo) =>
-  applyHeadSeo(html, seo)
+export const applyPublishedBlogPageSeo = (html, seo) => {
+  const withSeo = applyHeadSeo(html, seo)
+  const withData = injectJsonData(withSeo, 'itcs-initial-blog-data', seo.initialBlog)
+  const articleParagraphs = seo.articleText
+    .split(/\n+/)
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+    .join('')
+  const fallback = `<main><article><h1>${escapeHtml(seo.articleTitle)}</h1>${articleParagraphs}</article></main>`
+
+  return injectRootHtml(withData, fallback)
+}

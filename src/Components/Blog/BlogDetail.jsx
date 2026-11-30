@@ -18,12 +18,40 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+const toBlogArticle = (blog) => ({
+  title: blog.title,
+  body_html: blog.content,
+  cover_image: blog.featuredImage,
+  social_image: blog.ogImage,
+  publishDate: blog.publishDate,
+  reading_time_minutes: Math.ceil((blog.content || "").split(" ").length / 200),
+  user: { name: blog.author },
+  tag_list: blog.tags || [],
+  metaTitle: blog.metaTitle,
+  metaDescription: blog.metaDescription || blog.excerpt,
+  description: blog.excerpt || blog.metaDescription,
+  slug: blog.slug,
+});
+
+const readInitialBlog = (slug) => {
+  if (!slug || typeof document === "undefined") return null;
+
+  const element = document.getElementById("itcs-initial-blog-data");
+  if (!element) return null;
+
+  const blog = JSON.parse(element.textContent || "null");
+  if (blog?.status !== "published" || blog.slug !== slug) return null;
+
+  return toBlogArticle(blog);
+};
+
 const BlogDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const postKey = slug;
-  const [article, setArticle] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [initialArticle] = useState(() => readInitialBlog(postKey));
+  const [article, setArticle] = useState(initialArticle);
+  const [loading, setLoading] = useState(!initialArticle);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [relatedPosts, setRelatedPosts] = useState([]);
@@ -49,6 +77,12 @@ const BlogDetail = () => {
     if (!postKey) return;
 
     const fetchCustomBlog = async () => {
+      if (initialArticle?.slug === postKey) {
+        setArticle(initialArticle);
+        setLoading(false);
+        return;
+      }
+
       try {
         setLoading(true);
         setError(null);
@@ -63,20 +97,7 @@ const BlogDetail = () => {
         }
 
         const blog = res.data;
-        setArticle({
-          title: blog.title,
-          body_html: blog.content,
-          cover_image: blog.featuredImage,
-          social_image: blog.ogImage,
-          publishDate: blog.publishDate,
-          reading_time_minutes: Math.ceil((blog.content || "").split(" ").length / 200),
-          user: { name: blog.author },
-          tag_list: blog.tags || [],
-          metaTitle: blog.metaTitle,
-          metaDescription: blog.metaDescription || blog.excerpt,
-          description: blog.excerpt || blog.metaDescription,
-          slug: blog.slug,
-        });
+        setArticle(toBlogArticle(blog));
       } catch (err) {
         setError(err.response?.data?.error || "Failed to load blog post");
         setNotFound(err.response?.status === 404);
@@ -100,7 +121,7 @@ const BlogDetail = () => {
 
     fetchCustomBlog();
     fetchRelatedPosts();
-  }, [postKey]);
+  }, [postKey, initialArticle]);
 
   if (loading) {
     const currentPath = postKey ? `/${postKey}` : "/blog";

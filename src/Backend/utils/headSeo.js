@@ -1,10 +1,62 @@
-const escapeHtml = (value) =>
+export const escapeHtml = (value) =>
   String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+
+export const htmlToPlainText = (value) => {
+  const decodeNumericEntity = (match, hex, decimal) => {
+    const codePoint = Number.parseInt(hex || decimal, hex ? 16 : 10)
+    return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+      ? String.fromCodePoint(codePoint)
+      : match
+  }
+
+  return String(value ?? '')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|iframe|object|svg|noscript|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<br\b[^>]*\/?>/gi, '\n')
+    .replace(/<\/(?:p|div|li|h[1-6]|tr|blockquote|section|article)>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;|&#160;|&#xA0;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]{1,6});|&#([0-9]{1,7});/gi, decodeNumericEntity)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/[ \t]*\n[ \t]*/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+export const injectJsonData = (html, id, value) => {
+  const encoded = JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+  const script = `<script type="application/json" id="${id}">${encoded}</script>`
+  const output = html.replace(/<\/head>/i, `${script}\n</head>`)
+
+  if (output === html) {
+    throw new Error('Cannot add SEO page data: document head was not found.')
+  }
+  return output
+}
+
+export const injectRootHtml = (html, content) => {
+  const root = html.match(/<div\b(?=[^>]*\bid=["']root["'])[^>]*>\s*<\/div>/i)
+  if (!root) {
+    throw new Error('Cannot add SEO page content: empty #root container was not found.')
+  }
+
+  return html.replace(root[0], root[0].replace(/>\s*<\/div>$/i, `>${content}</div>`))
+}
 
 const replaceHeadTag = (html, pattern, replacement) => {
   let replaced = false

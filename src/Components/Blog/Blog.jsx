@@ -20,19 +20,34 @@ const SORTS = {
 
 const RANGES = { week: 7, month: 30, quarter: 90, year: 365 };
 
+const readInitialTagArchive = (tagSlug) => {
+  if (!tagSlug || typeof document === "undefined") return null;
+
+  const element = document.getElementById("itcs-initial-tag-data");
+  if (!element) return null;
+
+  const data = JSON.parse(element.textContent || "null");
+  if (data?.slug !== tagSlug || !Array.isArray(data.posts)) return null;
+
+  return {
+    slug: data.slug,
+    posts: sortBlogsByDate(data.posts.map(formatPublishedBlog)),
+  };
+};
+
 export default function Blog() {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [postsLoadFailed, setPostsLoadFailed] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
   const { tagSlug: tagSlugParam, authorSlug: authorSlugParam } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const postsPerPage = 9;
-
   const legacyTag = searchParams.get("tag")?.trim() || "";
   const activeTagSlug = tagSlugParam || (legacyTag ? toUrlSlug(legacyTag) : "");
   const activeAuthorSlug = authorSlugParam || "";
+  const [initialTagArchive] = useState(() => readInitialTagArchive(activeTagSlug));
+  const [posts, setPosts] = useState(() => initialTagArchive?.posts || []);
+  const [loading, setLoading] = useState(!initialTagArchive);
+  const [postsLoadFailed, setPostsLoadFailed] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const postsPerPage = 9;
 
   // Panel-level filters live in the query string so a filtered view is
   // shareable and survives a refresh / back button.
@@ -62,24 +77,35 @@ export default function Blog() {
   };
 
   useEffect(() => {
+    if (initialTagArchive?.slug === activeTagSlug) {
+      setPosts(initialTagArchive.posts);
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
     const fetchBlogs = async () => {
       setLoading(true);
+      setPostsLoadFailed(false);
       try {
         const customRes = await axios.get(apiUrl("/api/custom-blogs/published"));
         const formatted = sortBlogsByDate(
           (customRes.data || []).map(formatPublishedBlog)
         );
-        setPosts(formatted);
+        if (!cancelled) setPosts(formatted);
       } catch (err) {
         console.error("Failed to load blogs:", err);
-        setPostsLoadFailed(true);
+        if (!cancelled) setPostsLoadFailed(true);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchBlogs();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTagSlug, initialTagArchive]);
 
   useEffect(() => {
     setCurrentPage(1);

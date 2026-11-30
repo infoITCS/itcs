@@ -10,7 +10,8 @@ Reference for unique **meta titles** and **meta descriptions** on every public p
 |--------|------|------|
 | Meta copy (source of truth) | `src/config/seoMeta.js` | All static titles & descriptions |
 | Helmet wrapper | `src/Components/Common/PageSEO.jsx` | Sets `<title>`, description, canonical, Open Graph, Twitter |
-| Blog response metadata | `src/Backend/utils/blogPageSeo.js`, `src/Backend/utils/headSeo.js` | Sends each published post's canonical and indexable metadata in the initial HTML |
+| Blog response metadata and content | `src/Backend/utils/blogPageSeo.js`, `src/Backend/utils/tagPageSeo.js`, `src/Backend/utils/headSeo.js` | Sends published post/tag metadata and crawlable page content in the initial HTML |
+| Server routing | `public/.htaccess` | Lets blog slugs and tag archives reach the Node/Passenger SEO routes instead of the generic SPA fallback |
 | App provider | `src/main.jsx` | Wraps the app in `HelmetProvider` |
 | Default HTML fallback | `index.html` | Base title/description before React hydrates |
 
@@ -67,6 +68,8 @@ These titles/descriptions are generated at runtime.
 | `/tag/{tag}` | Tag landing page | `{Tag} Articles, Guides & Insights \| ITCS Blog` | Explore practical tutorials, enterprise architecture guides, and technical insights on {Tag}… plus article count. | **Indexable** keyword landing page in sitemap when at least one published post carries the tag. Empty/unknown tags return 404 + `noindex`. |
 | `/author/{author}` | Author filter | `Articles by {Author} \| ITCS Expert Authors` | Read technical articles and strategic IT commentary by {Author}… | **noindex, nofollow** (thin listing) |
 | `/blog/{legacyId}` | Removed legacy article URL | — | — | **410 Gone** — content removed, never in sitemap |
+
+Published article text and tag listings are included in the server response before React loads; the same data is embedded for the React page to use on its initial render. This avoids returning an empty SPA root to crawlers. Unknown blog slugs and empty tag archives continue to use the existing 404 handling.
 
 ### Blog CMS fields (admin)
 
