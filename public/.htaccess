@@ -57,9 +57,10 @@
   # --------------------------------------------------------------------------
   RewriteCond %{REQUEST_URI} !^/api/
   RewriteCond %{REQUEST_URI} !^/uploads/
-  # Let Passenger handle blog slugs and tag archives for server-rendered SEO.
+  # Let Passenger handle blog slugs, tag archives, and job details for server-rendered SEO.
   RewriteCond %{REQUEST_URI} !^/[a-z0-9-]+/?$ [NC]
   RewriteCond %{REQUEST_URI} !^/tag/[a-z0-9-]+/?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/careers/[a-z0-9-]+/?$ [NC]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]

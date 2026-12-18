@@ -11,7 +11,7 @@ Reference for unique **meta titles** and **meta descriptions** on every public p
 | Meta copy (source of truth) | `src/config/seoMeta.js` | All static titles & descriptions |
 | Helmet wrapper | `src/Components/Common/PageSEO.jsx` | Sets `<title>`, description, canonical, Open Graph, Twitter |
 | Static page prerendering | `scripts/prerender-static-pages.js` | Renders every static route into its own crawlable HTML during production builds |
-| Blog response metadata and content | `src/Backend/utils/blogPageSeo.js`, `src/Backend/utils/tagPageSeo.js`, `src/Backend/utils/headSeo.js` | Sends published post/tag metadata and crawlable page content in the initial HTML |
+| Dynamic page metadata and content | `src/Backend/utils/blogPageSeo.js`, `src/Backend/utils/tagPageSeo.js`, `src/Backend/utils/jobPageSeo.js`, `src/Backend/utils/headSeo.js` | Sends published post/tag/job metadata and crawlable page content in the initial HTML |
 | Server routing | `src/Backend/server.js` | Plesk/Passenger serves prerendered pages and routes dynamic blog/tag/job URLs |
 | App provider | `src/main.jsx` | Hydrates prerendered pages and mounts the client-only fallback |
 | Default HTML fallback | `index.html` | Base title/description before React hydrates |
@@ -75,12 +75,12 @@ These titles/descriptions are generated at runtime.
 | URL pattern | Type | Meta title pattern | Meta description pattern | Notes |
 |-------------|------|--------------------|--------------------------|--------|
 | `/{blog-slug}` | Blog post | CMS `metaTitle`, or `{Post Title} \| ITCS Insights` | CMS `metaDescription` / excerpt (max 160 chars), or auto fallback from title | Published posts return `index, follow`, a per-post canonical, and article metadata before React loads |
-| `/careers/{job-slug}` | Job detail | `{Job Title} \| Careers at ITCS` | `Apply for {Job Title} [in {location}] at ITCS…` | Built via `jobSeoFromJob()` |
+| `/careers/{job-slug}` | Job detail | `{Job Title} \| Careers at ITCS` | `Apply for {Job Title} [in {location}] at ITCS…` | Active jobs return server-rendered content, JobPosting schema, `index, follow`, and a canonical job URL |
 | `/tag/{tag}` | Tag landing page | `{Tag} Articles, Guides & Insights \| ITCS Blog` | Concise technical overview of {Tag}, with an article count where available. | Every tag used by at least one published post is indexable and included in the sitemap. Empty/unknown tags return 404 + `noindex`. |
 | `/author/{author}` | Author filter | `Articles by {Author} \| ITCS Expert Authors` | Read technical articles and strategic IT commentary by {Author}… | **noindex, nofollow** (thin listing) |
 | `/blog/{legacyId}` | Removed legacy article URL | — | — | **410 Gone** — content removed, never in sitemap |
 
-Published article text and tag listings are included in the server response before React loads; the same data is embedded for the React page to use on its initial render. Static public routes are prerendered at build time and then hydrated by React. Unknown blog slugs and empty tag archives continue to use the existing 404 handling.
+Published article, tag, and active job content is included in the server response before React loads; the same data is embedded for the React page to use on its initial render. Static public routes are prerendered at build time and then hydrated by React. Unknown blog slugs, job slugs, and empty tag archives continue to use the existing 404 handling.
 
 ### Blog CMS fields (admin)
 

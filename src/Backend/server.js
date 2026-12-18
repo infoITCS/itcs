@@ -30,6 +30,7 @@ import {
 } from './utils/seoRouting.js'
 import { applyTagArchiveSeo, getTagArchiveSeo } from './utils/tagPageSeo.js'
 import { applyPublishedBlogPageSeo, getPublishedBlogPageSeo } from './utils/blogPageSeo.js'
+import { applyJobPageSeo, getActiveJobPageSeo } from './utils/jobPageSeo.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -326,10 +327,21 @@ app.get('*', async (req, res) => {
       return res.status(200).sendFile(indexHtmlPath)
     }
 
-    const tagSeo = await getTagArchiveSeo(req.path)
-    const blogSeo = tagSeo ? null : await getPublishedBlogPageSeo(req.path)
-    const status = tagSeo || blogSeo ? 200 : await getFrontendStatus(req.path)
+    const jobSeo = await getActiveJobPageSeo(req.path)
+    const tagSeo = jobSeo ? null : await getTagArchiveSeo(req.path)
+    const blogSeo = jobSeo || tagSeo ? null : await getPublishedBlogPageSeo(req.path)
+    const status = jobSeo || tagSeo || blogSeo ? 200 : await getFrontendStatus(req.path)
     if (status !== 200) res.setHeader('X-Robots-Tag', NOINDEX_HEADER)
+    if (jobSeo) {
+      if (req.path.replace(/\/+$/, '') !== jobSeo.path) {
+        return res.redirect(301, jobSeo.path)
+      }
+      res.setHeader('X-Robots-Tag', 'index, follow')
+      return res
+        .status(200)
+        .type('html')
+        .send(applyJobPageSeo(readFileSync(indexHtmlPath, 'utf8'), jobSeo))
+    }
     if (tagSeo) {
       res.setHeader('X-Robots-Tag', 'index, follow')
       return res
@@ -346,6 +358,7 @@ app.get('*', async (req, res) => {
     }
     res.status(status).sendFile(indexHtmlPath)
   } catch (err) {
+    console.error('Dynamic page rendering failed:', err)
     // Database unavailable: never answer a dynamic URL with a 200 SPA shell.
     res.setHeader('X-Robots-Tag', NOINDEX_HEADER)
     res.status(503).send('Service temporarily unavailable')

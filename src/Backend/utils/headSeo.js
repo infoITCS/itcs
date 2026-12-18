@@ -49,6 +49,22 @@ export const injectJsonData = (html, id, value) => {
   return output
 }
 
+export const injectJsonLd = (html, value) => {
+  const encoded = JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+  const script = `<script type="application/ld+json" data-rh="true">${encoded}</script>`
+  const output = html.replace(/<\/head>/i, `${script}\n</head>`)
+
+  if (output === html) {
+    throw new Error('Cannot add structured data: document head was not found.')
+  }
+  return output
+}
+
 export const injectRootHtml = (html, content) => {
   const root = html.match(/<div\b(?=[^>]*\bid=["']root["'])[^>]*>\s*<\/div>/i)
   if (!root) {

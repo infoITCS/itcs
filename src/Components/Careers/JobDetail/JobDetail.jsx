@@ -39,14 +39,38 @@ import {
   faFileLines,
 } from "@fortawesome/free-solid-svg-icons";
 
+const readInitialJob = (id) => {
+  if (!id || typeof document === "undefined") return null;
+
+  const element = document.getElementById("itcs-initial-job-data");
+  if (!element) return null;
+
+  const job = JSON.parse(element.textContent || "null");
+  if (!job || (job.slug !== id && String(job._id || "") !== id)) return null;
+
+  return job;
+};
+
 const JobDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [job, setJob] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [initialJob] = useState(() => readInitialJob(id));
+  const [job, setJob] = useState(initialJob);
+  const [loading, setLoading] = useState(!initialJob);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (initialJob && (initialJob.slug === id || String(initialJob._id || "") === id)) {
+      setJob(initialJob);
+      setLoading(false);
+
+      const canonical = getJobUrl(initialJob).replace("/careers/", "");
+      if (canonical && id !== canonical) {
+        navigate(`/careers/${canonical}`, { replace: true });
+      }
+      return;
+    }
+
     const fetchJob = async () => {
       setLoading(true);
       setError("");
@@ -69,7 +93,7 @@ const JobDetail = () => {
     };
     fetchJob();
     window.scrollTo(0, 0);
-  }, [id, navigate]);
+  }, [id, initialJob, navigate]);
 
   if (loading) {
     return (
