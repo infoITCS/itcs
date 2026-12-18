@@ -18,7 +18,11 @@ import {
   isReady,
 } from './models/dbHelpers.js'
 import { assertJwtSecretStrength } from './utils/validation.js'
-import { buildSitemapXml, getSiteOrigin } from './utils/sitemap.js'
+import {
+  buildSitemapXml,
+  getSiteOrigin,
+  STATIC_SITEMAP_PATHS,
+} from './utils/sitemap.js'
 import {
   NOINDEX_HEADER,
   getFrontendStatus,
@@ -178,6 +182,8 @@ const sendSitemap = async (req, res) => {
 }
 app.get('/sitemap.xml', sendSitemap)
 app.get('/api/sitemap.xml', sendSitemap)
+app.get('/index.html', (req, res) => res.redirect(301, '/'))
+app.get('/home', (req, res) => res.redirect(301, '/'))
 
 app.get('/robots.txt', (req, res) => {
   const robotsPath = existsSync(path.join(distPath, 'robots.txt'))
@@ -196,6 +202,7 @@ app.get('/robots.txt', (req, res) => {
 
 const distPath = path.join(__dirname, '../../dist')
 const indexHtmlPath = path.join(distPath, 'index.html')
+const staticPagePaths = new Set(STATIC_SITEMAP_PATHS.map(({ path: routePath }) => routePath))
 
 if (existsSync(distPath)) {
   app.use(
@@ -292,7 +299,7 @@ Object.entries(serviceRedirects).forEach(([from, to]) => {
   })
 })
 
-app.get('*', async (req, res, next) => {
+app.get('*', async (req, res) => {
   if (req.path.startsWith('/api/')) {
     res.setHeader('X-Robots-Tag', NOINDEX_HEADER)
     return res.status(404).json({ error: 'API route not found' })
@@ -306,6 +313,19 @@ app.get('*', async (req, res, next) => {
 
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')
   try {
+    const normalizedPath = req.path.replace(/\/+$/, '') || '/'
+    if (staticPagePaths.has(normalizedPath)) {
+      const prerenderedPath =
+        normalizedPath === '/'
+          ? indexHtmlPath
+          : path.join(distPath, normalizedPath.slice(1), 'index.html')
+      if (existsSync(prerenderedPath)) {
+        return res.status(200).sendFile(prerenderedPath)
+      }
+      console.error(`[server] Prerendered HTML is missing for ${normalizedPath}; serving the SPA fallback.`)
+      return res.status(200).sendFile(indexHtmlPath)
+    }
+
     const tagSeo = await getTagArchiveSeo(req.path)
     const blogSeo = tagSeo ? null : await getPublishedBlogPageSeo(req.path)
     const status = tagSeo || blogSeo ? 200 : await getFrontendStatus(req.path)
@@ -324,9 +344,7 @@ app.get('*', async (req, res, next) => {
         .type('html')
         .send(applyPublishedBlogPageSeo(readFileSync(indexHtmlPath, 'utf8'), blogSeo))
     }
-    res.status(status).sendFile(indexHtmlPath, (err) => {
-      if (err) next(err)
-    })
+    res.status(status).sendFile(indexHtmlPath)
   } catch (err) {
     // Database unavailable: never answer a dynamic URL with a 200 SPA shell.
     res.setHeader('X-Robots-Tag', NOINDEX_HEADER)

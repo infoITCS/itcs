@@ -88,8 +88,8 @@ export const getBlogSlugFromPath = (pathname) => {
 
 /**
  * Single source of truth for HTTP status codes on frontend routes.
- * Used by the Plesk/Passenger server and the Vercel serverless handler so a
- * missing blog, tag, job or unknown URL returns a real 404 (not a 200 SPA shell).
+ * Used by the Plesk/Passenger server so a missing blog, tag, job or unknown
+ * URL returns a real 404 (not a 200 SPA shell).
  */
 export const isKnownFrontendPath = async (pathname) => {
   const normalizedPath = String(pathname || '').split(/[?#]/)[0].replace(/\/+$/, '') || '/'

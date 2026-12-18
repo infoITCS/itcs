@@ -55,6 +55,12 @@ export const siteSchema = () => ({
       },
       image: `${SITE_URL}/favicon.png`,
       email: "info@itcs.com.pk",
+      sameAs: [
+        "https://www.linkedin.com/company/itconsultingandservices",
+        "https://www.facebook.com/itcspakistan",
+        "https://www.instagram.com/itcs.pakistan",
+        "https://x.com/itcspakistan",
+      ],
       description:
         "ITCS is a Pakistan-based IT solutions company delivering cloud, cybersecurity, networking, consulting, enterprise systems and managed services.",
       areaServed: { "@type": "Country", name: "Pakistan" },

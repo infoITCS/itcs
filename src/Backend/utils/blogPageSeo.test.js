@@ -6,6 +6,7 @@ import {
 } from './blogPageSeo.js'
 import { getBlogSlugFromPath } from './seoRouting.js'
 import { applyTagArchiveSeo, buildTagArchiveSeo } from './tagPageSeo.js'
+import { blogFilterSeo } from '../../config/seoMeta.js'
 
 test('published blog SEO uses its own canonical URL and indexable directives', () => {
   const seo = buildPublishedBlogSeo({
@@ -60,7 +61,7 @@ test('blog SEO routing does not override known static pages', () => {
   assert.equal(getBlogSlugFromPath('/chatgpt-promo-30off'), null)
 })
 
-test('tags on published posts produce indexable archive metadata', () => {
+test('one-post tag archives remain indexable', () => {
   const [seo] = buildTagArchiveSeo([
     {
       title: 'Cloud Guide',
@@ -74,7 +75,7 @@ test('tags on published posts produce indexable archive metadata', () => {
   assert.equal(seo.canonicalUrl, 'https://itcs.com.pk/tag/cloud-architecture/')
 
   const html = applyTagArchiveSeo(
-    '<html><head><title>Homepage</title><meta name="robots" content="noindex, nofollow"></head><body><div id="root"></div></body></html>',
+    '<html><head><title>Homepage</title><meta name="robots" content="index, follow"></head><body><div id="root"></div></body></html>',
     seo,
   )
 
@@ -84,4 +85,34 @@ test('tags on published posts produce indexable archive metadata', () => {
   assert.match(html, /<h1>Cloud Architecture<\/h1>/)
   assert.match(html, /<a href="\/enterprise-cloud-guide">Cloud Guide<\/a>/)
   assert.match(html, /id="itcs-initial-tag-data"/)
+})
+
+test('tag archives remain indexable with multiple published posts', () => {
+  const posts = ['one', 'two', 'three'].map((slug) => ({
+    title: `Cloud Guide ${slug}`,
+    slug,
+    excerpt: 'A practical cloud article.',
+    tags: ['Cloud Architecture'],
+  }))
+  const [seo] = buildTagArchiveSeo(posts).values()
+
+  assert.equal(seo.noindex, false)
+
+  const html = applyTagArchiveSeo(
+    '<html><head><title>Homepage</title></head><body><div id="root"></div></body></html>',
+    seo,
+  )
+
+  assert.match(html, /name="robots" content="index, follow"/)
+  assert.match(html, /name="googlebot" content="index, follow"/)
+})
+
+test('tag archive descriptions fit search-result display guidance', () => {
+  const seo = blogFilterSeo({
+    tag: 'enterprise-cloud-architecture-and-migration',
+    tagLabel: 'Enterprise Cloud Architecture and Migration',
+    postCount: 12,
+  })
+
+  assert.ok(seo.description.length <= 160)
 })

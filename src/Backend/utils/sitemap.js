@@ -78,16 +78,18 @@ export const buildSitemapXml = async (origin) => {
       })),
   )
 
-  // Only published posts contribute URLs, so every emitted tag archive has content.
+  // Only tags attached to published posts get public archive URLs.
   const tagDates = new Map()
   publishedBlogs.forEach((b) => {
+    const seenSlugs = new Set()
     ;(b?.tags || []).forEach((t) => {
       const slug = toUrlSlug(t)
-      if (!slug) return
+      if (!slug || seenSlugs.has(slug)) return
+      seenSlugs.add(slug)
       const date = toDateOnly(b.updatedAt || b.publishDate || b.createdAt)
-      if (!tagDates.has(slug) || (date && date > tagDates.get(slug))) {
-        tagDates.set(slug, date || null)
-      }
+      const current = tagDates.get(slug)
+      if (date && (!current || date > current)) tagDates.set(slug, date)
+      else if (!tagDates.has(slug)) tagDates.set(slug, null)
     })
   })
 

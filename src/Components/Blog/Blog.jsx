@@ -190,7 +190,7 @@ export default function Blog() {
     (activeTagSlug ? taggedPosts.length : filteredPosts.length) === 0
   );
 
-  const listSchema = activeTagSlug && filteredPosts.length > 0
+  const listSchema = activeTagSlug && !seo.noindex && filteredPosts.length > 0
     ? itemListSchema({
         name: `Articles tagged ${displayTag}`,
         path: seo.path,

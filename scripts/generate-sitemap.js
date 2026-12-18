@@ -89,9 +89,11 @@ async function generate() {
   blogs.forEach((b) => {
     if (!Array.isArray(b.tags)) return;
     const lastmod = toDateOnly(b.updatedAt || b.publishDate || b.createdAt);
+    const seenSlugs = new Set();
     b.tags.forEach((tag) => {
       const tagSlug = toUrlSlug(tag);
-      if (!tagSlug) return;
+      if (!tagSlug || seenSlugs.has(tagSlug)) return;
+      seenSlugs.add(tagSlug);
       if (!tagDates.has(tagSlug) || (lastmod && lastmod > tagDates.get(tagSlug))) {
         tagDates.set(tagSlug, lastmod || null);
       }

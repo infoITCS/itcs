@@ -23,127 +23,127 @@ export const toAbsoluteUrl = (value) => {
 export const SEO_META = {
   home: {
     path: "/",
-    title: "ITCS | Leading Enterprise IT Solutions, Cloud & Cybersecurity in Pakistan",
+    title: "ITCS Pakistan | Enterprise IT, Cloud & Cybersecurity",
     description:
-      "Accelerate business growth with ITCS. Enterprise cloud migration, 24/7 cybersecurity defense, managed IT & high-speed network infrastructure across Pakistan. Consult our experts today!",
+      "ITCS helps Pakistan businesses modernize with cloud, cybersecurity, managed IT and enterprise networks. Talk to our team about your needs.",
   },
   services: {
     path: "/services",
-    title: "Enterprise IT Services & Technology Solutions in Pakistan | ITCS",
+    title: "Enterprise IT Services in Pakistan | ITCS",
     description:
-      "Explore ITCS end-to-end technology solutions: AWS/Azure Cloud, 24/7 Managed Cybersecurity, Network Architecture, IT Consulting & Enterprise AI in Pakistan. Discover our services.",
+      "Explore ITCS cloud, cybersecurity, network, consulting and enterprise technology services for businesses in Pakistan.",
   },
   cloud: {
     path: "/cloud",
-    title: "Managed Cloud Solutions & Cloud Architecture in Pakistan | ITCS",
+    title: "Managed Cloud Services in Pakistan | ITCS",
     description:
-      "Scale faster with certified Azure, AWS & GCP cloud architects in Pakistan. Enterprise cloud design, zero-downtime migration & 24/7 managed support. Request a free consultation!",
+      "Plan, migrate and manage Azure, AWS and Google Cloud environments with ITCS cloud specialists in Pakistan. Discuss your requirements.",
   },
   cloudDesign: {
     path: "/cloud/design",
-    title: "Enterprise Cloud Architecture & Hybrid Design Services | ITCS",
+    title: "Cloud Architecture & Hybrid Design Services | ITCS",
     description:
-      "Cost-efficient, high-availability multi-cloud architecture by certified engineers. Scalable hybrid & public cloud design for Pakistani enterprises. Get an architecture review.",
+      "Design secure, scalable hybrid and multi-cloud environments around your business needs, workloads and budget with ITCS.",
   },
   cloudMigration: {
     path: "/cloud/migration",
     title: "Zero-Downtime Cloud Migration Services in Pakistan | ITCS",
     description:
-      "Seamless workload migration to AWS, Azure, & GCP with guaranteed zero data loss. Proven migration roadmaps & post-migration optimization. Talk to our migration specialists.",
+      "Plan and execute AWS, Azure and Google Cloud migrations with clear milestones, cutover planning and post-migration optimization from ITCS.",
   },
   cloudSecurity: {
     path: "/cloud/security",
     title: "Advanced Cloud Security Solutions & Threat Defense | ITCS",
     description:
-      "Safeguard cloud workloads with multi-layer IAM, encryption, continuous compliance & real-time threat monitoring for Azure, AWS, and GCP. Secure your cloud today.",
+      "Protect Azure, AWS and Google Cloud workloads with identity controls, encryption, compliance support and threat monitoring from ITCS.",
   },
   cybersecurity: {
     path: "/cybersecurity",
-    title: "Top Cybersecurity Services & 24/7 SOC Threat Defense in Pakistan | ITCS",
+    title: "Cybersecurity & 24/7 SOC Services in Pakistan | ITCS",
     description:
-      "Protect critical business assets from ransomware and cyber threats. 24/7 SOC monitoring, endpoint defense, vulnerability assessments & incident response. Get protected now!",
+      "Explore ITCS security monitoring, endpoint protection, vulnerability assessments and incident response services for Pakistan businesses.",
   },
   securityAssessment: {
     path: "/cybersecurity/assessment",
-    title: "Cybersecurity Vulnerability Assessment & Penetration Testing | ITCS",
+    title: "Cybersecurity Assessment & Pen Testing | ITCS",
     description:
-      "Identify vulnerabilities before hackers do. Deep penetration testing, risk audits & actionable compliance roadmaps for businesses in Pakistan. Book an assessment.",
+      "Identify security weaknesses with vulnerability assessments, penetration testing and practical remediation guidance from ITCS.",
   },
   consulting: {
     path: "/consulting",
-    title: "Strategic IT Consulting & Digital Transformation in Pakistan | ITCS",
+    title: "IT Consulting & Digital Transformation | ITCS",
     description:
-      "Align technology with business growth. IT roadmap planning, digital transformation advisory & infrastructure modernization for enterprise leaders. Speak with a consultant.",
+      "Plan technology roadmaps, infrastructure modernization and digital transformation with ITCS consultants in Pakistan.",
   },
   enterprise: {
     path: "/enterprise-solutions",
-    title: "Enterprise IT Solutions & Systems Integration in Pakistan | ITCS",
+    title: "Enterprise IT & Systems Integration | ITCS",
     description:
-      "Enterprise-grade IT systems integration, ERP/CRM modernization, unified communications & scalable infrastructure designed for mission-critical operations. Learn more.",
+      "Connect and modernize enterprise systems, collaboration platforms and infrastructure with ITCS solutions for complex organizations.",
   },
   itServices: {
     path: "/it-services",
-    title: "24/7 Managed IT Services & Proactive Enterprise Support | ITCS",
+    title: "Managed IT Services & 24/7 Support | ITCS",
     description:
-      "Minimize downtime with reliable managed IT services in Pakistan. Proactive monitoring, 24/7 IT helpdesk, workstation support & SLA guarantees. Contact us today.",
+      "Get proactive IT monitoring, helpdesk support and infrastructure maintenance for your business from ITCS managed services teams.",
   },
   network: {
     path: "/network-solutions",
-    title: "Enterprise Network Solutions & High-Speed SD-WAN in Pakistan | ITCS",
+    title: "Enterprise Network Solutions in Pakistan | ITCS",
     description:
-      "Build resilient, secure corporate networks. Enterprise SD-WAN, LAN/WAN infrastructure, campus wireless & 99.9% uptime connectivity. Upgrade your network today.",
+      "Design, secure and support LAN, WAN, SD-WAN and wireless networks for businesses in Pakistan with ITCS.",
   },
   networkDesign: {
     path: "/network-solutions/design",
-    title: "High-Availability Network Design & Architecture Services | ITCS",
+    title: "High-Availability Network Design | ITCS",
     description:
-      "Custom network architecture designed for campuses, data centers & multi-branch enterprises across Pakistan. Low-latency, scalable routing & switching by ITCS experts.",
+      "Plan scalable network architecture for offices, campuses and data centers with ITCS network design specialists.",
   },
   networkSecurity: {
     path: "/network-solutions/security",
-    title: "Next-Gen Network Security & Firewall Solutions in Pakistan | ITCS",
+    title: "Network Security & Firewall Services | ITCS",
     description:
-      "Fortify internal and perimeter networks. Next-gen firewalls (Fortinet, Sophos), micro-segmentation, zero-trust VPNs & real-time intrusion prevention. Secure your network.",
+      "Protect network traffic with firewall deployment, segmentation, secure VPNs and intrusion prevention services from ITCS.",
   },
   networkSupport: {
     path: "/network-solutions/support",
-    title: "Proactive Network Support & 24/7 Managed Infrastructure | ITCS",
+    title: "24/7 Managed Network Support | ITCS",
     description:
-      "Keep mission-critical networks running smoothly. 24/7 proactive monitoring, rapid incident troubleshooting, firmware lifecycle management & strict SLAs from ITCS.",
+      "Keep business networks reliable with monitoring, troubleshooting and lifecycle support from ITCS managed network services.",
   },
   webDevelopment: {
     path: "/web-development",
     title: "Custom Web Development & Modern Enterprise Web Apps | ITCS",
     description:
-      "High-performance custom web applications, enterprise portals & e-commerce solutions built with modern React, Node, and secure cloud backends. Build your web app with ITCS.",
+      "Build custom websites, enterprise portals and web applications with ITCS product, design and development teams.",
   },
   ai: {
     path: "/ai",
-    title: "Enterprise AI Solutions, Copilot & Generative AI in Pakistan | ITCS",
+    title: "Enterprise AI & Microsoft Copilot Services | ITCS",
     description:
-      "Deploy secure enterprise AI, Microsoft 365 Copilot, and custom GenAI automation. Strategy, governance, deployment & hands-on team enablement. Start your AI journey.",
+      "Plan and adopt Microsoft Copilot and enterprise AI with ITCS support for governance, deployment and team enablement in Pakistan.",
   },
   missionVision: {
     path: "/mission-vision",
     title: "Our Vision & Mission | Empowering Digital Excellence | ITCS",
     description:
-      "Discover the ITCS mission: empowering organizations across Pakistan and globally through innovative technology, trusted partnerships, and world-class IT execution.",
+      "Learn about ITCS values and mission to help organizations in Pakistan and beyond use technology with confidence.",
   },
   about: {
     path: "/about-us",
-    title: "About ITCS | Trusted Enterprise Technology Partner in Pakistan",
+    title: "About ITCS | Technology Partner in Pakistan",
     description:
-      "Meet ITCS — Pakistan's premier IT solutions provider delivering enterprise cloud, cybersecurity, networking, and digital transformation for over two decades.",
+      "Meet ITCS, a Pakistan-based technology partner for cloud, cybersecurity, networking and digital transformation.",
   },
   contact: {
     path: "/contact",
     title: "Contact ITCS | Schedule a Free IT & Cloud Consultation",
     description:
-      "Get in touch with ITCS experts in Karachi, Lahore, and Islamabad for IT solutions, security audits, cloud consulting, or enterprise support. Quick response guaranteed.",
+      "Contact ITCS in Karachi, Lahore or Islamabad about cloud, cybersecurity, IT support and enterprise technology services.",
   },
   careers: {
     path: "/careers",
-    title: "Careers at ITCS | Join Our High-Impact Technology Team in Pakistan",
+    title: "Technology Careers in Pakistan | Join ITCS",
     description:
       "Explore exciting career opportunities in cloud engineering, cybersecurity, sales, and software development at ITCS. Shape the future of technology with us.",
   },
@@ -169,7 +169,7 @@ export const SEO_META = {
     path: "/microsoft",
     title: "Microsoft Solutions & Enterprise AI | ITCS Certified Partner",
     description:
-      "Explore ITCS Microsoft and enterprise AI solutions: AI Workforce, AI Business Process, Security, Cloud & AI Platforms, Surface, and Enterprise AI Services & Licensing.",
+      "Explore ITCS Microsoft services for Copilot, business process automation, security, Azure, Surface and enterprise AI in Pakistan.",
   },
   microsoftAiWorkforce: {
     path: "/microsoft/ai-workforce",
@@ -285,12 +285,15 @@ export const blogFilterSeo = ({ tag, tagLabel, authorSlug, authorLabel, postCoun
     const count = Number.isFinite(postCount) && postCount > 0
       ? ` Browse ${postCount} ${postCount === 1 ? "article" : "articles"} written by ITCS engineers.`
       : "";
+    const rawDescription =
+      `Explore practical tutorials and technical insights on ${pretty} from ITCS authors.${count}`;
     return {
       title: `${pretty} Articles, Guides & Insights | ITCS Blog`,
-      description: `Explore practical tutorials, enterprise architecture guides, and technical insights on ${pretty} from certified engineers at ITCS Pakistan.${count}`,
+      description:
+        rawDescription.length > 160
+          ? `${rawDescription.slice(0, 157).trimEnd()}...`
+          : rawDescription,
       path: `/tag/${tag}/`,
-      // Tag pages are real keyword landing pages: keep them indexable. An
-      // empty tag is flagged noindex by Blog.jsx once posts have loaded.
       noindex: false,
     };
   }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import './BlogFilter.scss'
 
@@ -77,7 +77,7 @@ const Dropdown = ({ value, placeholder, options, onChange }) => {
     })
   }, [])
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!open) {
       setCoords(null)
       return
